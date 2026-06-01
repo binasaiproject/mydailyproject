@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/sdr", "destination": "/avalara_sdr_command_center.html" }
+  ]
+}
