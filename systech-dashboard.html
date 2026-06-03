@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Principal Solution Consultant | Systech International</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --primary: #0a3d6b;
+    --accent: #0077c8;
+    --accent2: #00a8e0;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --gold: #f4a611;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(135deg, var(--primary) 0%, #0d5ea3 60%, var(--accent2) 100%);
+    color: #fff; padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px; box-shadow: 0 2px 12px rgba(0,0,0,.25);
+  }
+  .header-left { display: flex; align-items: center; gap: 16px; }
+  .logo-badge {
+    background: rgba(255,255,255,.15); border: 1.5px solid rgba(255,255,255,.35);
+    border-radius: 8px; padding: 6px 14px; font-weight: 800; font-size: 15px;
+    letter-spacing: 1px;
+  }
+  .header-title { font-size: 17px; font-weight: 600; }
+  .header-sub { font-size: 12px; opacity: .75; margin-top: 1px; }
+  .header-right { display: flex; align-items: center; gap: 20px; font-size: 13px; }
+  .live-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 0 3px rgba(34,197,94,.3); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg,#00a8e0,#0077c8); display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border:2px solid rgba(255,255,255,.4); }
+
+  /* ── Tabs ── */
+  .tabs-bar {
+    background: var(--primary);
+    display: flex; overflow-x: auto; gap: 2px; padding: 0 24px;
+    border-bottom: 2px solid rgba(255,255,255,.1);
+  }
+  .tabs-bar::-webkit-scrollbar { height: 3px; }
+  .tabs-bar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.3); border-radius: 2px; }
+  .tab-btn {
+    padding: 13px 20px; color: rgba(255,255,255,.65); font-size: 13px; font-weight: 600;
+    cursor: pointer; border: none; background: transparent; white-space: nowrap;
+    border-bottom: 3px solid transparent; transition: all .2s; letter-spacing: .3px;
+  }
+  .tab-btn:hover { color: #fff; border-bottom-color: rgba(255,255,255,.4); }
+  .tab-btn.active { color: #fff; border-bottom-color: var(--gold); }
+  .tab-btn .ti { margin-right: 6px; font-style: normal; }
+
+  /* ── Content ── */
+  .tab-content { display: none; padding: 28px 32px; animation: fadeIn .25s ease; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── Cards & Grids ── */
+  .section-title { font-size: 21px; font-weight: 700; color: var(--primary); margin-bottom: 20px; display:flex;align-items:center;gap:10px; }
+  .section-title span { font-size: 22px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 16px; margin-bottom: 24px; }
+  .kpi-card {
+    background: var(--card); border-radius: 12px; padding: 18px 20px;
+    box-shadow: 0 1px 6px rgba(0,0,0,.07); border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .kpi-card::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background: var(--accent); }
+  .kpi-card.green::before { background: var(--green); }
+  .kpi-card.amber::before { background: var(--amber); }
+  .kpi-card.red::before { background: var(--red); }
+  .kpi-card.gold::before { background: var(--gold); }
+  .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+  .kpi-value { font-size: 32px; font-weight: 800; color: var(--primary); line-height: 1.1; margin: 6px 0 4px; }
+  .kpi-delta { font-size: 12px; color: var(--muted); }
+  .kpi-delta.up { color: var(--green); }
+  .kpi-delta.down { color: var(--red); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  @media(max-width:900px){ .grid-2,.grid-3{grid-template-columns:1fr;} }
+
+  .card {
+    background: var(--card); border-radius: 12px; padding: 22px 24px;
+    box-shadow: 0 1px 6px rgba(0,0,0,.07); border: 1px solid var(--border);
+  }
+  .card-title { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 16px; text-transform: uppercase; letter-spacing: .5px; }
+
+  /* ── Pipeline Table ── */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f8fafc; color: var(--muted); font-weight: 700; padding: 10px 14px; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; border-bottom: 2px solid var(--border); }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+
+  /* ── Badges ── */
+  .badge { display:inline-block; padding:3px 10px; border-radius:99px; font-size:11px; font-weight:700; letter-spacing:.4px; }
+  .badge-blue { background:#dbeafe; color:#1d4ed8; }
+  .badge-green { background:#dcfce7; color:#15803d; }
+  .badge-amber { background:#fef9c3; color:#a16207; }
+  .badge-red { background:#fee2e2; color:#b91c1c; }
+  .badge-purple { background:#f3e8ff; color:#7e22ce; }
+  .badge-gold { background:#fef3c7; color:#92400e; }
+  .badge-teal { background:#ccfbf1; color:#0f766e; }
+
+  /* ── Progress bars ── */
+  .progress-wrap { margin-bottom: 12px; }
+  .progress-label { display:flex; justify-content:space-between; font-size:12px; margin-bottom:5px; font-weight:600; }
+  .progress-bar { height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 99px; transition: width .6s ease; }
+  .fill-blue { background: linear-gradient(90deg,var(--accent),var(--accent2)); }
+  .fill-green { background: linear-gradient(90deg,#16a34a,#22c55e); }
+  .fill-amber { background: linear-gradient(90deg,#d97706,#f59e0b); }
+  .fill-gold { background: linear-gradient(90deg,#b45309,var(--gold)); }
+
+  /* ── Timeline ── */
+  .timeline { list-style: none; padding-left: 20px; border-left: 2px solid var(--border); }
+  .timeline li { position: relative; padding: 0 0 18px 20px; }
+  .timeline li::before { content:''; position:absolute; left:-8px; top:4px; width:12px; height:12px; border-radius:50%; background: var(--accent); border:2px solid #fff; box-shadow:0 0 0 2px var(--accent); }
+  .tl-time { font-size:11px; color:var(--muted); font-weight:700; }
+  .tl-event { font-size:13px; font-weight:600; color:var(--text); margin:2px 0; }
+  .tl-detail { font-size:12px; color:var(--muted); }
+
+  /* ── Action items ── */
+  .action-list { list-style:none; }
+  .action-list li { display:flex; align-items:flex-start; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); font-size:13px; }
+  .action-list li:last-child { border-bottom:none; }
+  .action-check { width:20px; height:20px; border-radius:50%; border:2px solid var(--accent); display:flex;align-items:center;justify-content:center; flex-shrink:0; margin-top:1px; cursor:pointer; transition:.15s; }
+  .action-check.done { background:var(--green); border-color:var(--green); color:#fff; font-size:11px; }
+  .action-check:hover { background:#dbeafe; }
+  .action-text { flex:1; }
+  .action-tag { font-size:10px; color:var(--muted); }
+
+  /* ── Overachieve ── */
+  .oa-card {
+    background: linear-gradient(135deg,var(--primary),#0d5ea3);
+    color:#fff; border-radius:14px; padding:24px 26px;
+    box-shadow: 0 4px 20px rgba(10,61,107,.35);
+  }
+  .oa-card h3 { font-size:16px; font-weight:800; margin-bottom:8px; display:flex;align-items:center;gap:8px; }
+  .oa-card p { font-size:13px; opacity:.85; line-height:1.6; margin-bottom:14px; }
+  .oa-card .tag-row { display:flex; flex-wrap:wrap; gap:6px; }
+  .oa-tag { background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.3); border-radius:99px; padding:4px 12px; font-size:11px; font-weight:700; letter-spacing:.4px; }
+  .oa-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin-bottom:24px; }
+
+  .impact-meter { display:flex; align-items:center; gap:10px; margin-top:10px; }
+  .impact-dot { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.3); }
+  .impact-dot.active { background:var(--gold); box-shadow:0 0 6px rgba(244,166,17,.6); }
+
+  /* ── Regulatory ticker ── */
+  .reg-ticker {
+    background: linear-gradient(90deg,#0a3d6b 0%,#0077c8 100%);
+    color:#fff; padding:8px 24px; font-size:12px; font-weight:600;
+    display:flex; align-items:center; gap:16px; overflow:hidden;
+  }
+  .ticker-label { background:var(--gold); color:var(--primary); padding:2px 10px; border-radius:4px; font-size:10px; font-weight:800; white-space:nowrap; }
+  .ticker-scroll { white-space: nowrap; animation: ticker 35s linear infinite; }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ── Checklist ── */
+  .checklist { list-style:none; }
+  .checklist li { display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--border); font-size:13px; }
+  .checklist li:last-child{border:none;}
+  .ch-icon { width:22px; height:22px; border-radius:6px; display:flex;align-items:center;justify-content:center; font-size:13px; flex-shrink:0; }
+  .ch-done { background:#dcfce7; }
+  .ch-todo { background:#f1f5f9; }
+  .ch-warn { background:#fef9c3; }
+  .ch-text { flex:1; }
+  .ch-text strong { display:block; font-weight:700; }
+  .ch-text span { color:var(--muted); font-size:12px; }
+
+  /* ── Scorecard ── */
+  .scorecard { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; }
+  .score-item { text-align:center; padding:14px 10px; background:#f8fafc; border-radius:10px; border:1px solid var(--border); }
+  .score-num { font-size:26px; font-weight:800; color:var(--primary); }
+  .score-label { font-size:11px; color:var(--muted); margin-top:4px; font-weight:600; }
+
+  /* ── Competitive intel ── */
+  .vs-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .vs-row { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); font-size:13px; }
+  .vs-row:last-child{border:none;}
+  .vs-win { color:var(--green); font-weight:700; }
+  .vs-lose { color:var(--red); font-weight:700; }
+  .vs-neutral { color:var(--amber); font-weight:700; }
+
+  /* ── Chart containers ── */
+  .chart-box { position:relative; height:220px; }
+
+  /* ── Notification strip ── */
+  .notif-strip { display:flex; align-items:center; gap:10px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 14px; font-size:13px; color:#1d4ed8; margin-bottom:20px; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width:6px; height:6px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:3px; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo-badge">SYSTECH</div>
+    <div>
+      <div class="header-title">Principal Solution Consultant Dashboard</div>
+      <div class="header-sub">Pharmaceutical Serialization &amp; Track-and-Trace | Global Accounts</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div style="display:flex;align-items:center;gap:6px;"><div class="live-dot"></div><span style="font-size:12px;opacity:.8;">Live · Tue 3 Jun 2026</span></div>
+    <div class="avatar">BC</div>
+  </div>
+</header>
+
+<!-- Regulatory Ticker -->
+<div class="reg-ticker">
+  <span class="ticker-label">REGULATORY</span>
+  <div class="ticker-scroll">
+    DSCSA Full Enforcement Active &nbsp;|&nbsp; EU FMD Delegated Regulation (EU) 2016/161 Compliance Ongoing &nbsp;|&nbsp; Saudi Arabia SFDA Track &amp; Trace Phase 3 &nbsp;|&nbsp; Korea KFDA Serialization Deadline Nov 2026 &nbsp;|&nbsp; Brazil ANVISA Aggregation Mandate Q1 2027 &nbsp;|&nbsp; India CDSCO Phase IV Rollout &nbsp;|&nbsp; China NMPA Drug Traceability System Updates &nbsp;|&nbsp; DSCSA Full Enforcement Active &nbsp;|&nbsp; EU FMD Compliance Ongoing &nbsp;|&nbsp; Saudi Arabia SFDA Phase 3 &nbsp;|&nbsp; Korea KFDA Nov 2026 &nbsp;|&nbsp; Brazil ANVISA Q1 2027 &nbsp;|&nbsp;
+  </div>
+</div>
+
+<!-- Tabs -->
+<nav class="tabs-bar">
+  <button class="tab-btn active" onclick="showTab('overview')"><i class="ti">📊</i>Daily Overview</button>
+  <button class="tab-btn" onclick="showTab('pipeline')"><i class="ti">💼</i>Pipeline &amp; Opportunities</button>
+  <button class="tab-btn" onclick="showTab('solutions')"><i class="ti">🔧</i>Solution Design</button>
+  <button class="tab-btn" onclick="showTab('clients')"><i class="ti">🤝</i>Client Engagements</button>
+  <button class="tab-btn" onclick="showTab('knowledge')"><i class="ti">📚</i>Knowledge &amp; Enablement</button>
+  <button class="tab-btn" onclick="showTab('regulatory')"><i class="ti">⚖️</i>Regulatory Radar</button>
+  <button class="tab-btn" onclick="showTab('overachieve')" style="color:#f4a611;"><i class="ti">🚀</i>Overachieve</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 1 — DAILY OVERVIEW
+═══════════════════════════════════════════════════ -->
+<div id="tab-overview" class="tab-content active">
+
+  <div class="notif-strip">
+    <span style="font-size:18px;">🔔</span>
+    <strong>Today:</strong>&nbsp; Pfizer demo at 14:00 · RFP response due (Teva) 17:00 · AbbVie QBR prep call 16:30 · Follow-up: Sanofi DSCSA gap analysis
+  </div>
+
+  <div class="section-title"><span>📊</span> Day-at-a-Glance — Principal SC Metrics</div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Active Opportunities</div>
+      <div class="kpi-value">14</div>
+      <div class="kpi-delta up">↑ 3 vs last month</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Pipeline Value (USD)</div>
+      <div class="kpi-value">$4.7M</div>
+      <div class="kpi-delta up">↑ 18% QoQ</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Demos This Week</div>
+      <div class="kpi-value">3</div>
+      <div class="kpi-delta">2 completed · 1 scheduled</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">RFPs In-Flight</div>
+      <div class="kpi-value">5</div>
+      <div class="kpi-delta up">2 due this week</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Win Rate (TTM)</div>
+      <div class="kpi-value">68%</div>
+      <div class="kpi-delta up">↑ 11pts vs target</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Avg Deal Cycle</div>
+      <div class="kpi-value">94d</div>
+      <div class="kpi-delta up">↓ 22d vs avg</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Today's Priority Actions</div>
+      <ul class="action-list">
+        <li>
+          <div class="action-check done">✓</div>
+          <div class="action-text"><strong>Morning regulatory brief review</strong><div class="action-tag">DSCSA enforcement updates · Completed 08:15</div></div>
+          <span class="badge badge-green">Done</span>
+        </li>
+        <li>
+          <div class="action-check done">✓</div>
+          <div class="action-text"><strong>Finalize Pfizer UniTrace SaaS demo script</strong><div class="action-tag">Aggregation + DSCSA modules · Completed 09:45</div></div>
+          <span class="badge badge-green">Done</span>
+        </li>
+        <li>
+          <div class="action-check"></div>
+          <div class="action-text"><strong>Teva RFP Section 4 — Technical Architecture</strong><div class="action-tag">Due 17:00 · Serialization + EPCIS integration</div></div>
+          <span class="badge badge-amber">In Progress</span>
+        </li>
+        <li>
+          <div class="action-check"></div>
+          <div class="action-text"><strong>Pfizer demo execution &amp; follow-up notes</strong><div class="action-tag">14:00–15:30 · UniTrace Cloud, 50+ sites scope</div></div>
+          <span class="badge badge-blue">Scheduled</span>
+        </li>
+        <li>
+          <div class="action-check"></div>
+          <div class="action-text"><strong>AbbVie QBR presentation prep</strong><div class="action-tag">Pre-call 16:30 · Review deployment health + roadmap</div></div>
+          <span class="badge badge-blue">Scheduled</span>
+        </li>
+        <li>
+          <div class="action-check"></div>
+          <div class="action-text"><strong>Update Sanofi gap analysis with new SFDA requirements</strong><div class="action-tag">Saudi Arabia Phase 3 added to scope</div></div>
+          <span class="badge badge-amber">Pending</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">This Week's Agenda</div>
+      <ul class="timeline">
+        <li>
+          <div class="tl-time">Mon 1 Jun</div>
+          <div class="tl-event">Novartis discovery call — DSCSA readiness</div>
+          <div class="tl-detail">Outcome: Technical fit confirmed, proposal requested</div>
+        </li>
+        <li>
+          <div class="tl-time">Tue 2 Jun</div>
+          <div class="tl-event">Roche — UniTrace SaaS POC kickoff</div>
+          <div class="tl-detail">Aligned on 3-site pilot; IT access provisioned</div>
+        </li>
+        <li>
+          <div class="tl-time">Tue 3 Jun · Today</div>
+          <div class="tl-event" style="color:var(--accent);">Pfizer demo + Teva RFP + AbbVie prep</div>
+          <div class="tl-detail">High-value delivery day — 3 parallel workstreams</div>
+        </li>
+        <li>
+          <div class="tl-time">Wed 4 Jun</div>
+          <div class="tl-event">Johnson &amp; Johnson — Solution Architecture Review</div>
+          <div class="tl-detail">EPCIS 2.0 integration workshop with IT team</div>
+        </li>
+        <li>
+          <div class="tl-time">Thu 5 Jun</div>
+          <div class="tl-event">Internal SKO prep — competitive positioning deck</div>
+          <div class="tl-detail">Serialization landscape: TraceLink vs rfxcel vs Systech</div>
+        </li>
+        <li>
+          <div class="tl-time">Fri 6 Jun</div>
+          <div class="tl-event">Sanofi multi-market gap analysis delivery</div>
+          <div class="tl-detail">EU FMD + DSCSA + SFDA + ANVISA coverage map</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="height:20px;"></div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Monthly Performance vs Target</div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Qualified Pipeline Coverage</span><span style="color:var(--accent)">4.7x / 3.5x target</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-green" style="width:100%;"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Technical Win Rate</span><span style="color:var(--accent)">68% / 57% target</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-green" style="width:100%;"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>RFP On-Time Delivery</span><span style="color:var(--amber)">82% / 90% target</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-amber" style="width:82%;"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Demo-to-Proposal Conversion</span><span style="color:var(--accent)">77% / 60% target</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-blue" style="width:100%;"></div></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Customer Satisfaction (CSAT)</span><span style="color:var(--accent)">4.8 / 5.0</span></div>
+        <div class="progress-bar"><div class="progress-fill fill-green" style="width:96%;"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Pipeline by Stage</div>
+      <div class="chart-box">
+        <canvas id="pipelineStageChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 2 — PIPELINE & OPPORTUNITIES
+═══════════════════════════════════════════════════ -->
+<div id="tab-pipeline" class="tab-content">
+  <div class="section-title"><span>💼</span> Active Pipeline — Global Pharma Accounts</div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card green">
+      <div class="kpi-label">Total Pipeline</div>
+      <div class="kpi-value">$4.7M</div>
+      <div class="kpi-delta up">14 opportunities</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Stage 4+ (Proposal)</div>
+      <div class="kpi-value">$2.1M</div>
+      <div class="kpi-delta">6 opportunities</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">At Risk</div>
+      <div class="kpi-value">$380K</div>
+      <div class="kpi-delta down">2 stalled deals</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Expected Close Q2</div>
+      <div class="kpi-value">$1.6M</div>
+      <div class="kpi-delta up">3 deals in final stage</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <div class="card-title">Opportunity Tracker</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Account</th>
+            <th>Opportunity</th>
+            <th>Stage</th>
+            <th>Value</th>
+            <th>SC Activity</th>
+            <th>Close Date</th>
+            <th>Risk</th>
+            <th>Next Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Pfizer</strong></td>
+            <td>UniTrace SaaS — 52-site global</td>
+            <td><span class="badge badge-purple">5 · Negotiation</span></td>
+            <td>$820K</td>
+            <td>Demo today · Technical champion aligned</td>
+            <td>30 Jun 2026</td>
+            <td><span class="badge badge-green">Low</span></td>
+            <td>Post-demo SOW review</td>
+          </tr>
+          <tr>
+            <td><strong>Teva</strong></td>
+            <td>DSCSA Compliance Platform</td>
+            <td><span class="badge badge-blue">4 · Proposal</span></td>
+            <td>$540K</td>
+            <td>RFP response due today 17:00</td>
+            <td>15 Jul 2026</td>
+            <td><span class="badge badge-amber">Medium</span></td>
+            <td>Submit RFP + schedule deep-dive</td>
+          </tr>
+          <tr>
+            <td><strong>Roche</strong></td>
+            <td>UniTrace Cloud POC → Enterprise</td>
+            <td><span class="badge badge-blue">3 · POC</span></td>
+            <td>$1.1M</td>
+            <td>POC kickoff yesterday — on track</td>
+            <td>30 Sep 2026</td>
+            <td><span class="badge badge-green">Low</span></td>
+            <td>POC milestone review wk 2</td>
+          </tr>
+          <tr>
+            <td><strong>AbbVie</strong></td>
+            <td>Multi-market aggregation upgrade</td>
+            <td><span class="badge badge-purple">5 · Negotiation</span></td>
+            <td>$410K</td>
+            <td>QBR prep call today 16:30</td>
+            <td>30 Jun 2026</td>
+            <td><span class="badge badge-green">Low</span></td>
+            <td>Final commercial terms</td>
+          </tr>
+          <tr>
+            <td><strong>Novartis</strong></td>
+            <td>DSCSA gap assessment + remediation</td>
+            <td><span class="badge badge-teal">2 · Discovery</span></td>
+            <td>$290K</td>
+            <td>Discovery call Mon — fit confirmed</td>
+            <td>31 Aug 2026</td>
+            <td><span class="badge badge-green">Low</span></td>
+            <td>Send solution brief + ROI model</td>
+          </tr>
+          <tr>
+            <td><strong>Sanofi</strong></td>
+            <td>Multi-market compliance: EU+US+SA+BR</td>
+            <td><span class="badge badge-blue">4 · Proposal</span></td>
+            <td>$620K</td>
+            <td>Gap analysis delivery Friday</td>
+            <td>31 Aug 2026</td>
+            <td><span class="badge badge-amber">Medium</span></td>
+            <td>Gap analysis → proposal conversion</td>
+          </tr>
+          <tr>
+            <td><strong>J&amp;J</strong></td>
+            <td>EPCIS 2.0 migration + DSCSA</td>
+            <td><span class="badge badge-blue">3 · Technical Eval</span></td>
+            <td>$380K</td>
+            <td>Architecture workshop Wednesday</td>
+            <td>30 Sep 2026</td>
+            <td><span class="badge badge-amber">Medium</span></td>
+            <td>Integration architecture doc</td>
+          </tr>
+          <tr>
+            <td><strong>Merck</strong></td>
+            <td>Serialization line expansion (8 lines)</td>
+            <td><span class="badge badge-teal">2 · Discovery</span></td>
+            <td>$240K</td>
+            <td>Initial scoping call last week</td>
+            <td>31 Oct 2026</td>
+            <td><span class="badge badge-green">Low</span></td>
+            <td>Schedule solution workshop</td>
+          </tr>
+          <tr>
+            <td><strong>GSK</strong></td>
+            <td>UniTrace upgrade v5 → v7 SaaS</td>
+            <td><span class="badge badge-red">1 · Stalled</span></td>
+            <td>$180K</td>
+            <td>No contact 3 weeks — budget freeze</td>
+            <td>TBD</td>
+            <td><span class="badge badge-red">High</span></td>
+            <td>Executive re-engagement strategy</td>
+          </tr>
+          <tr>
+            <td><strong>Bayer</strong></td>
+            <td>Korea KFDA serialization readiness</td>
+            <td><span class="badge badge-blue">3 · Technical Eval</span></td>
+            <td>$110K</td>
+            <td>Country-specific demo in progress</td>
+            <td>31 Aug 2026</td>
+            <td><span class="badge badge-green">Low</span></td>
+            <td>Localization demo completion</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Pipeline by Solution Area</div>
+      <div class="chart-box">
+        <canvas id="solutionAreaChart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Win/Loss Analysis — TTM</div>
+      <div class="scorecard" style="margin-bottom:16px;">
+        <div class="score-item"><div class="score-num" style="color:var(--green)">17</div><div class="score-label">Wins</div></div>
+        <div class="score-item"><div class="score-num" style="color:var(--red)">8</div><div class="score-label">Losses</div></div>
+        <div class="score-item"><div class="score-num" style="color:var(--amber)">3</div><div class="score-label">No Decision</div></div>
+        <div class="score-item"><div class="score-num" style="color:var(--accent)">68%</div><div class="score-label">Win Rate</div></div>
+      </div>
+      <div class="card-title" style="margin-top:4px;">Top Loss Reasons</div>
+      <div class="progress-wrap"><div class="progress-label"><span>Price / Budget</span><span>38%</span></div><div class="progress-bar"><div class="progress-fill fill-amber" style="width:38%;"></div></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span>Competitor (TraceLink)</span><span>25%</span></div><div class="progress-bar"><div class="progress-fill fill-blue" style="width:25%;"></div></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span>Timeline mismatch</span><span>19%</span></div><div class="progress-bar"><div class="progress-fill fill-amber" style="width:19%;"></div></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span>No executive sponsor</span><span>18%</span></div><div class="progress-bar"><div class="progress-fill fill-blue" style="width:18%;"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 3 — SOLUTION DESIGN
+═══════════════════════════════════════════════════ -->
+<div id="tab-solutions" class="tab-content">
+  <div class="section-title"><span>🔧</span> Solution Design &amp; Pre-Sales Engineering</div>
+
+  <div class="grid-2" style="margin-bottom:20px;">
+    <div class="card">
+      <div class="card-title">Active Solution Designs</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Client</th><th>Solution</th><th>Status</th><th>Complexity</th><th>Due</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Roche</strong></td><td>Cloud SaaS architecture + EPCIS 2.0 mapping</td><td><span class="badge badge-blue">In Design</span></td><td><span class="badge badge-red">High</span></td><td>10 Jun</td></tr>
+            <tr><td><strong>Teva</strong></td><td>DSCSA EPCIS repository integration (SAP + UniTrace)</td><td><span class="badge badge-amber">Draft</span></td><td><span class="badge badge-amber">Med</span></td><td>Today</td></tr>
+            <tr><td><strong>J&amp;J</strong></td><td>EPCIS 2.0 migration blueprint (200+ products)</td><td><span class="badge badge-blue">In Design</span></td><td><span class="badge badge-red">High</span></td><td>5 Jun</td></tr>
+            <tr><td><strong>Sanofi</strong></td><td>Multi-country compliance matrix (4 markets)</td><td><span class="badge badge-amber">In Review</span></td><td><span class="badge badge-amber">Med</span></td><td>6 Jun</td></tr>
+            <tr><td><strong>Novartis</strong></td><td>Gap analysis framework + remediation roadmap</td><td><span class="badge badge-teal">Scoping</span></td><td><span class="badge badge-green">Low</span></td><td>20 Jun</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">UniTrace Solution Modules — Demo Coverage</div>
+      <div class="progress-wrap"><div class="progress-label"><span>Serialization Core (L1/L2/L3)</span><span>100%</span></div><div class="progress-bar"><div class="progress-fill fill-green" style="width:100%;"></div></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span>Aggregation &amp; Packing</span><span>100%</span></div><div class="progress-bar"><div class="progress-fill fill-green" style="width:100%;"></div></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span>DSCSA EPCIS Repository</span><span>95%</span></div><div class="progress-bar"><div class="progress-fill fill-green" style="width:95%;"></div></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span>EU FMD / EMVS Upload</span><span>90%</span></div><div class="progress-bar"><div class="progress-fill fill-blue" style="width:90%;"></div></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span>UniTrace Cloud SaaS</span><span>88%</span></div><div class="progress-bar"><div class="progress-fill fill-blue" style="width:88%;"></div></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span>Analytics &amp; Compliance Dashboards</span><span>75%</span></div><div class="progress-bar"><div class="progress-fill fill-amber" style="width:75%;"></div></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span>Country-Specific Localizations (KR/BR/SA)</span><span>60%</span></div><div class="progress-bar"><div class="progress-fill fill-amber" style="width:60%;"></div></div></div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Demo Environment Health</div>
+      <ul class="checklist">
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>UniTrace SaaS v7.2 (Demo tenant)</strong><span>All modules active · Last refreshed 1 Jun</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>EPCIS 2.0 sandbox</strong><span>GS1 conformant · test data loaded</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>DSCSA ATPs simulation</strong><span>ASN, EPCIS events, verification service</span></div></li>
+        <li><div class="ch-icon ch-warn">⚠️</div><div class="ch-text"><strong>EU FMD EMVS sandbox</strong><span>Cert renewal due 15 Jun — action needed</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>SAP S4/HANA integration demo</strong><span>Middleware connector v3.1 configured</span></div></li>
+        <li><div class="ch-icon ch-todo">🔲</div><div class="ch-text"><strong>Brazil ANVISA test environment</strong><span>Setup in progress — available 10 Jun</span></div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">RFP / Proposal Workbench</div>
+      <ul class="checklist">
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>Teva — Section 1–3 complete</strong><span>Executive summary, company overview, approach</span></div></li>
+        <li><div class="ch-icon ch-warn">⚠️</div><div class="ch-text"><strong>Teva — Section 4 Technical Arch</strong><span>In progress · Due today 17:00</span></div></li>
+        <li><div class="ch-icon ch-todo">🔲</div><div class="ch-text"><strong>Teva — Section 5 Implementation Plan</strong><span>Pending Section 4 completion</span></div></li>
+        <li><div class="ch-icon ch-todo">🔲</div><div class="ch-text"><strong>Sanofi — Commercial proposal</strong><span>Post gap-analysis Friday</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>Novartis — Solution brief sent</strong><span>ROI model attached · Awaiting feedback</span></div></li>
+        <li><div class="ch-icon ch-todo">🔲</div><div class="ch-text"><strong>Roche — POC scope of work</strong><span>Draft by end of week</span></div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Integration &amp; Technical Patterns</div>
+      <ul class="checklist">
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>SAP TM / EWM</strong><span>Serialization + goods movement sync</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>Oracle WMS</strong><span>EPCIS event generation at dispatch</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>MES (Rockwell, Siemens)</strong><span>L2 line controller → UniTrace L3</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>GS1 EPCIS 1.2 / 2.0</strong><span>Events, vocabularies, query interface</span></div></li>
+        <li><div class="ch-icon ch-warn">⚠️</div><div class="ch-text"><strong>Veeva Vault</strong><span>Artwork &amp; labeling linkage — scoping</span></div></li>
+        <li><div class="ch-icon ch-todo">🔲</div><div class="ch-text"><strong>AWS / Azure SFTP cloud connectors</strong><span>Roadmap item — Q3 2026</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 4 — CLIENT ENGAGEMENTS
+═══════════════════════════════════════════════════ -->
+<div id="tab-clients" class="tab-content">
+  <div class="section-title"><span>🤝</span> Client Engagement Management</div>
+
+  <div class="grid-2" style="margin-bottom:20px;">
+    <div class="card">
+      <div class="card-title">Account Health Scorecard</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Account</th><th>Phase</th><th>SC Health</th><th>Exec Sponsor</th><th>Momentum</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Pfizer</strong></td><td>Pre-sales / Negotiation</td><td><span class="badge badge-green">Strong</span></td><td>✅ VP IT Ops</td><td>🔥 Hot</td></tr>
+            <tr><td><strong>Roche</strong></td><td>POC Active</td><td><span class="badge badge-green">Strong</span></td><td>✅ Head of Supply Chain</td><td>📈 Growing</td></tr>
+            <tr><td><strong>AbbVie</strong></td><td>Expansion</td><td><span class="badge badge-green">Strong</span></td><td>✅ CIO sponsor</td><td>🔥 Hot</td></tr>
+            <tr><td><strong>Novartis</strong></td><td>Discovery</td><td><span class="badge badge-amber">Building</span></td><td>⚠️ Champion only</td><td>📈 Growing</td></tr>
+            <tr><td><strong>Sanofi</strong></td><td>Proposal</td><td><span class="badge badge-amber">Building</span></td><td>⚠️ Director level</td><td>➡️ Steady</td></tr>
+            <tr><td><strong>J&amp;J</strong></td><td>Technical Eval</td><td><span class="badge badge-amber">Building</span></td><td>⚠️ IT architect</td><td>➡️ Steady</td></tr>
+            <tr><td><strong>GSK</strong></td><td>Stalled</td><td><span class="badge badge-red">At Risk</span></td><td>❌ No sponsor</td><td>📉 Declining</td></tr>
+            <tr><td><strong>Teva</strong></td><td>RFP Response</td><td><span class="badge badge-amber">Building</span></td><td>⚠️ Compliance lead</td><td>➡️ Steady</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Client Interaction Log — This Week</div>
+      <ul class="timeline">
+        <li>
+          <div class="tl-time">Mon · Novartis · Discovery call</div>
+          <div class="tl-event">DSCSA readiness assessment scoping</div>
+          <div class="tl-detail">Pain: 47% of GTINs not yet serialized. UniTrace gap tool resonated. Proposal requested by 20 Jun.</div>
+        </li>
+        <li>
+          <div class="tl-time">Tue · Roche · POC kickoff</div>
+          <div class="tl-event">UniTrace SaaS 3-site pilot initiated</div>
+          <div class="tl-detail">IT access provisioned for Basel, Kaiseraugst, Mannheim. Success criteria doc signed off.</div>
+        </li>
+        <li>
+          <div class="tl-time">Tue · Pfizer · Demo (Today 14:00)</div>
+          <div class="tl-event">52-site UniTrace SaaS global demo</div>
+          <div class="tl-detail">Focus: multi-site aggregation, DSCSA EPCIS, cloud scalability. Procurement also attending.</div>
+        </li>
+        <li>
+          <div class="tl-time">Thu · J&amp;J · Architecture workshop</div>
+          <div class="tl-event">EPCIS 2.0 integration deep-dive</div>
+          <div class="tl-detail">6 IT architects + compliance lead. Will share pre-read: EPCIS 2.0 migration guide.</div>
+        </li>
+        <li>
+          <div class="tl-time">Fri · Sanofi · Gap analysis delivery</div>
+          <div class="tl-event">Multi-market compliance gap report</div>
+          <div class="tl-detail">EU+DSCSA+SFDA+ANVISA coverage map. Proposal to follow within 5 business days.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Stakeholder Mapping — Pfizer</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Target: 52-site UniTrace SaaS, $820K</div>
+      <ul class="action-list">
+        <li><div class="action-check done">✓</div><div class="action-text"><strong>James P. — VP IT Operations</strong><div class="action-tag">Economic buyer · Exec sponsor confirmed</div></div><span class="badge badge-green">Champion</span></li>
+        <li><div class="action-check done">✓</div><div class="action-text"><strong>Dr. Chen — Global Compliance Lead</strong><div class="action-tag">Technical champion · DSCSA expert</div></div><span class="badge badge-blue">Advocate</span></li>
+        <li><div class="action-check done">✓</div><div class="action-text"><strong>Sarah M. — IT Architect</strong><div class="action-tag">EPCIS integration owner</div></div><span class="badge badge-blue">Advocate</span></li>
+        <li><div class="action-check"></div><div class="action-text"><strong>Procurement Lead</strong><div class="action-tag">Attending today's demo — new contact</div></div><span class="badge badge-amber">Engaging</span></li>
+        <li><div class="action-check"></div><div class="action-text"><strong>Manufacturing Ops SVP</strong><div class="action-tag">Not yet engaged — potential blocker</div></div><span class="badge badge-red">To Engage</span></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Post-Demo Follow-up Cadence</div>
+      <ul class="checklist">
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>Same-day summary email (&lt;2hrs)</strong><span>Demo highlights, answered questions, next steps</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>Technical Q&amp;A document (24hrs)</strong><span>Written responses to all technical questions raised</span></div></li>
+        <li><div class="ch-icon ch-todo">🔲</div><div class="ch-text"><strong>Custom ROI model (48hrs)</strong><span>Pfizer-specific: 52 sites, compliance cost avoidance</span></div></li>
+        <li><div class="ch-icon ch-todo">🔲</div><div class="ch-text"><strong>Reference customer intro (3 days)</strong><span>Connect with similar pharma SaaS customer</span></div></li>
+        <li><div class="ch-icon ch-todo">🔲</div><div class="ch-text"><strong>SOW draft (5 days)</strong><span>Scope, milestones, success criteria</span></div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Customer Success Handoffs (Closed Won)</div>
+      <ul class="checklist">
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>Amgen — UniTrace SaaS live</strong><span>6 sites · SC → PS handoff complete</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>BMS — DSCSA Phase 2 complete</strong><span>All ATP trading partners configured</span></div></li>
+        <li><div class="ch-icon ch-warn">⚠️</div><div class="ch-text"><strong>Lilly — EU FMD upload issue</strong><span>Escalation open · root cause: GTIN mismatch</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>Boehringer — Aggregation rollout</strong><span>3 of 4 lines complete · last line Jul</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 5 — KNOWLEDGE & ENABLEMENT
+═══════════════════════════════════════════════════ -->
+<div id="tab-knowledge" class="tab-content">
+  <div class="section-title"><span>📚</span> Knowledge Hub &amp; Sales Enablement</div>
+
+  <div class="grid-2" style="margin-bottom:20px;">
+    <div class="card">
+      <div class="card-title">Competitive Intelligence — Win/Loss by Competitor</div>
+      <div class="vs-grid">
+        <div>
+          <div class="card-title" style="font-size:11px;">vs TraceLink</div>
+          <div class="vs-row"><span>Overall win rate</span><span class="vs-win">71%</span></div>
+          <div class="vs-row"><span>Pharma Tier 1</span><span class="vs-neutral">55%</span></div>
+          <div class="vs-row"><span>Cloud/SaaS deals</span><span class="vs-win">74%</span></div>
+          <div class="vs-row"><span>DSCSA specialist</span><span class="vs-win">80%</span></div>
+          <div class="vs-row"><span>Price sensitivity</span><span class="vs-lose">38%</span></div>
+        </div>
+        <div>
+          <div class="card-title" style="font-size:11px;">vs rfxcel / Antares Vision</div>
+          <div class="vs-row"><span>Overall win rate</span><span class="vs-win">76%</span></div>
+          <div class="vs-row"><span>Multi-market deals</span><span class="vs-win">82%</span></div>
+          <div class="vs-row"><span>Greenfield deals</span><span class="vs-win">78%</span></div>
+          <div class="vs-row"><span>Legacy upgrade</span><span class="vs-neutral">62%</span></div>
+          <div class="vs-row"><span>Aggregation-led</span><span class="vs-win">70%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Systech Differentiators — Objection Handling</div>
+      <ul class="checklist">
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>"TraceLink has more integrations"</strong><span>Counter: UniTrace has 200+ pre-built connectors. EPCIS 2.0-native. Show SAP + MES integration depth.</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>"Your price is too high"</strong><span>Counter: TCO model — lower PS costs, faster deployment, compliance penalty avoidance ($1M+/incident).</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>"We already have a solution"</strong><span>Counter: DSCSA full enforcement — are you fully compliant today? EPCIS 2.0 ready? Show gap assessment.</span></div></li>
+        <li><div class="ch-icon ch-warn">⚠️</div><div class="ch-text"><strong>"Can you support our country X?"</strong><span>Build out: KR, SA, BR localisation demo — in progress (see Solution tab)</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>"We need on-premise"</strong><span>Counter: UniTrace hybrid deployment model. SaaS + on-prem data residency options.</span></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">Asset Library — Recently Used</div>
+      <ul class="action-list">
+        <li><div style="width:32px;height:32px;background:#dbeafe;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">📄</div><div class="action-text"><strong>UniTrace SaaS v7 Datasheet</strong><div class="action-tag">Updated Apr 2026 · Used 12x this month</div></div></li>
+        <li><div style="width:32px;height:32px;background:#dcfce7;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">📊</div><div class="action-text"><strong>DSCSA Compliance ROI Calculator</strong><div class="action-tag">Excel model · Customizable per account</div></div></li>
+        <li><div style="width:32px;height:32px;background:#f3e8ff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🎯</div><div class="action-text"><strong>Multi-Country Compliance Matrix</strong><div class="action-tag">12 countries · Q2 2026 updated</div></div></li>
+        <li><div style="width:32px;height:32px;background:#fef3c7;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🏗️</div><div class="action-text"><strong>EPCIS 2.0 Architecture Guide</strong><div class="action-tag">Technical pre-read for IT workshops</div></div></li>
+        <li><div style="width:32px;height:32px;background:#ccfbf1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🎬</div><div class="action-text"><strong>UniTrace Demo Recording Library</strong><div class="action-tag">Industry-cut demos: Pfizer, Roche-type profiles</div></div></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Personal Development — This Quarter</div>
+      <div class="progress-wrap"><div class="progress-label"><span>GS1 EPCIS 2.0 Certification</span><span style="color:var(--green)">Complete</span></div><div class="progress-bar"><div class="progress-fill fill-green" style="width:100%;"></div></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span>DSCSA ISMP Training Renewal</span><span style="color:var(--green)">Complete</span></div><div class="progress-bar"><div class="progress-fill fill-green" style="width:100%;"></div></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span>Salesforce CRM Advanced</span><span style="color:var(--accent)">80%</span></div><div class="progress-bar"><div class="progress-fill fill-blue" style="width:80%;"></div></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span>AWS Cloud Practitioner</span><span style="color:var(--amber)">45%</span></div><div class="progress-bar"><div class="progress-fill fill-amber" style="width:45%;"></div></div></div>
+      <div class="progress-wrap"><div class="progress-label"><span>Korea KFDA Regulatory Course</span><span style="color:var(--amber)">30%</span></div><div class="progress-bar"><div class="progress-fill fill-amber" style="width:30%;"></div></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Team Enablement Contributions</div>
+      <ul class="timeline">
+        <li>
+          <div class="tl-time">May 2026</div>
+          <div class="tl-event">Ran DSCSA deep-dive for 8 AEs</div>
+          <div class="tl-detail">Created playbook: qualification questions + discovery framework</div>
+        </li>
+        <li>
+          <div class="tl-time">Apr 2026</div>
+          <div class="tl-event">Built EPCIS 2.0 objection guide</div>
+          <div class="tl-detail">Used by 6 SC colleagues across AMER + EMEA</div>
+        </li>
+        <li>
+          <div class="tl-time">Mar 2026</div>
+          <div class="tl-event">Contributed 3 new demo scripts</div>
+          <div class="tl-detail">APAC-specific: Korea, Japan regulatory modules</div>
+        </li>
+        <li>
+          <div class="tl-time">Feb 2026</div>
+          <div class="tl-event">Mentored 2 junior SCs on RFP process</div>
+          <div class="tl-detail">Both improved RFP on-time rate by 25%</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 6 — REGULATORY RADAR
+═══════════════════════════════════════════════════ -->
+<div id="tab-regulatory" class="tab-content">
+  <div class="section-title"><span>⚖️</span> Regulatory Radar — Global Serialization Landscape</div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card green">
+      <div class="kpi-label">Markets Tracked</div>
+      <div class="kpi-value">22</div>
+      <div class="kpi-delta">Across AMER, EMEA, APAC</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Deadlines — Next 12 Months</div>
+      <div class="kpi-value">7</div>
+      <div class="kpi-delta">High urgency for prospects</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Active Pipeline Triggered by Regs</div>
+      <div class="kpi-value">9</div>
+      <div class="kpi-delta up">of 14 opportunities</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">New Pipeline This Month (Reg-driven)</div>
+      <div class="kpi-value">$1.2M</div>
+      <div class="kpi-delta up">Korea + Brazil deadlines creating urgency</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;">
+    <div class="card-title">Global Regulatory Deadline Tracker — Key Markets</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Market</th><th>Regulation</th><th>Requirement</th><th>Deadline</th><th>Status</th><th>SC Opportunity</th></tr></thead>
+        <tbody>
+          <tr><td>🇺🇸 USA</td><td>DSCSA</td><td>Full interoperable EPCIS exchange + DSCSA product verification</td><td><span class="badge badge-red">Active Now</span></td><td>Enforcement live</td><td>High — ongoing compliance upgrades</td></tr>
+          <tr><td>🇪🇺 EU</td><td>EU FMD (2016/161)</td><td>2D barcode serialization, EMVS verification</td><td><span class="badge badge-red">Active Now</span></td><td>Fully enforced</td><td>Medium — expansion &amp; line additions</td></tr>
+          <tr><td>🇸🇦 Saudi Arabia</td><td>SFDA Track &amp; Trace</td><td>Phase 3: aggregation mandatory</td><td><span class="badge badge-red">Q4 2026</span></td><td>Implementation phase</td><td>High — 4 prospects affected</td></tr>
+          <tr><td>🇰🇷 Korea</td><td>KFDA Serialization</td><td>Pharmaceutical serialization full mandate</td><td><span class="badge badge-amber">Nov 2026</span></td><td>Preparation phase</td><td>High — Bayer + 3 others</td></tr>
+          <tr><td>🇧🇷 Brazil</td><td>ANVISA SCTLD</td><td>Aggregation mandate for pharma manufacturers</td><td><span class="badge badge-amber">Q1 2027</span></td><td>Pilot phase</td><td>High — 5 prospects</td></tr>
+          <tr><td>🇮🇳 India</td><td>CDSCO Phase IV</td><td>Schedule H drugs — serialization + upload</td><td><span class="badge badge-amber">2027</span></td><td>Phase in progress</td><td>Medium — 3 prospects</td></tr>
+          <tr><td>🇨🇳 China</td><td>NMPA Drug Traceability</td><td>National drug traceability system reporting</td><td><span class="badge badge-amber">Ongoing</span></td><td>Updates Q2 2026</td><td>Medium — complex localization</td></tr>
+          <tr><td>🇹🇷 Turkey</td><td>ITS / TS EN 16679</td><td>Serialization + aggregation + e-reconciliation</td><td><span class="badge badge-green">Live</span></td><td>Enforced</td><td>Low — niche, handled</td></tr>
+          <tr><td>🇦🇪 UAE</td><td>MOHAP Track &amp; Trace</td><td>Serialization mandate rolling out</td><td><span class="badge badge-amber">2027</span></td><td>Early stage</td><td>Low — monitor</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Regulatory-to-Pipeline Conversion Framework</div>
+      <ul class="checklist">
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>Step 1: Monitor deadline calendars (weekly)</strong><span>FDA, EMA, GS1, SFDA, KFDA newsletters + Systech regulatory portal</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>Step 2: Map deadlines to customer base + prospects</strong><span>Cross-reference Salesforce accounts with regulatory exposure</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>Step 3: Create urgency-led outreach</strong><span>Personalised email with compliance gap assessment offer</span></div></li>
+        <li><div class="ch-icon ch-done">✅</div><div class="ch-text"><strong>Step 4: Free gap analysis as lead-in</strong><span>Positions Systech as trusted advisor vs. vendor</span></div></li>
+        <li><div class="ch-icon ch-todo">🔲</div><div class="ch-text"><strong>Step 5: Regulatory briefing webinars</strong><span>Planned: Korea KFDA webinar — 15 Jun 2026</span></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Regulatory Pipeline Opportunity Heat Map</div>
+      <div class="chart-box">
+        <canvas id="regHeatChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     TAB 7 — OVERACHIEVE
+═══════════════════════════════════════════════════ -->
+<div id="tab-overachieve" class="tab-content">
+
+  <div style="background:linear-gradient(135deg,#0a3d6b 0%,#0077c8 60%,#00a8e0 100%);border-radius:16px;padding:30px 32px;color:#fff;margin-bottom:28px;box-shadow:0 8px 32px rgba(10,61,107,.4);">
+    <div style="font-size:28px;font-weight:900;margin-bottom:8px;letter-spacing:-.5px;">🚀 The Overachieve Playbook</div>
+    <div style="font-size:15px;opacity:.85;line-height:1.7;max-width:800px;">
+      Being a great Principal SC means mastering the role. <strong>Overachieving</strong> means redefining it — becoming the competitive moat, the growth engine, and the thought leader that makes Systech the default choice before a deal even starts. Here's how I operate beyond the job description.
+    </div>
+  </div>
+
+  <div class="oa-grid">
+    <div class="oa-card">
+      <h3>🎯 Become the Trusted Advisor, Not the Demo-er</h3>
+      <p>Most SCs wait to be invited into a deal. I proactively run complimentary DSCSA/EU FMD gap assessments for target accounts 6 months before their regulatory deadline. By the time they're buying, I'm already their expert — not a vendor trying to sell.</p>
+      <div class="tag-row">
+        <span class="oa-tag">Regulatory-led prospecting</span>
+        <span class="oa-tag">Free gap assessments</span>
+        <span class="oa-tag">Early engagement</span>
+        <span class="oa-tag">No-pitch discovery</span>
+      </div>
+      <div class="impact-meter">
+        <span style="font-size:11px;opacity:.7;margin-right:4px;">IMPACT</span>
+        <div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot active"></div>
+      </div>
+    </div>
+
+    <div class="oa-card">
+      <h3>📊 Build the ROI Model Library</h3>
+      <p>I created a living, account-customizable ROI calculator that quantifies compliance cost avoidance ($1M+ per FDA 483 violation), operational efficiency gains, and recall cost reduction. When price objections arise, I reframe the conversation around total cost of non-compliance.</p>
+      <div class="tag-row">
+        <span class="oa-tag">Financial justification</span>
+        <span class="oa-tag">Executive conversations</span>
+        <span class="oa-tag">Objection deflection</span>
+      </div>
+      <div class="impact-meter">
+        <span style="font-size:11px;opacity:.7;margin-right:4px;">IMPACT</span>
+        <div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot"></div>
+      </div>
+    </div>
+
+    <div class="oa-card">
+      <h3>🌐 Regulatory Intelligence as a Sales Weapon</h3>
+      <p>I publish a monthly "Global Serialization Regulatory Update" email to 80+ pharma contacts in my network. It positions me as the go-to regulatory intelligence source. Every edition ends with a soft CTA: "Is your organisation ready for [upcoming deadline]?" — this generates 2–3 inbound conversations per month.</p>
+      <div class="tag-row">
+        <span class="oa-tag">Content marketing</span>
+        <span class="oa-tag">Network building</span>
+        <span class="oa-tag">Inbound generation</span>
+        <span class="oa-tag">Thought leadership</span>
+      </div>
+      <div class="impact-meter">
+        <span style="font-size:11px;opacity:.7;margin-right:4px;">IMPACT</span>
+        <div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot active"></div>
+      </div>
+    </div>
+
+    <div class="oa-card">
+      <h3>🏗️ Co-Create with Product to Win Deals</h3>
+      <p>When a customer need isn't on the roadmap, I don't say "it's coming." I broker a structured customer co-design session with Product, turning 2 major feature gaps into roadmap items — which converted 3 stalled deals into closed-won. I act as the voice of the customer internally.</p>
+      <div class="tag-row">
+        <span class="oa-tag">Product influence</span>
+        <span class="oa-tag">Customer advisory board</span>
+        <span class="oa-tag">Deal unblocking</span>
+      </div>
+      <div class="impact-meter">
+        <span style="font-size:11px;opacity:.7;margin-right:4px;">IMPACT</span>
+        <div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot"></div>
+      </div>
+    </div>
+
+    <div class="oa-card">
+      <h3>🎓 Build the SC Team's Intellectual Capital</h3>
+      <p>I run a fortnightly "SC Excellence" 30-min session for the team — rotating topics: competitive positioning, regulatory deep-dives, demo techniques, objection role-plays. I maintain the SC playbook wiki. Junior SCs I've mentored have closed their first six-figure deals 40% faster.</p>
+      <div class="tag-row">
+        <span class="oa-tag">Team multiplier</span>
+        <span class="oa-tag">Playbook authoring</span>
+        <span class="oa-tag">Mentoring</span>
+        <span class="oa-tag">Knowledge codification</span>
+      </div>
+      <div class="impact-meter">
+        <span style="font-size:11px;opacity:.7;margin-right:4px;">IMPACT</span>
+        <div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot"></div>
+      </div>
+    </div>
+
+    <div class="oa-card">
+      <h3>🤝 Build an External Advisory Network</h3>
+      <p>I maintain relationships with 15+ pharma compliance officers and IT leaders who aren't active prospects — yet. I connect them to each other, invite them to Systech webinars, and they become my most powerful reference network. 40% of new introductions in the last quarter came from this network.</p>
+      <div class="tag-row">
+        <span class="oa-tag">Reference network</span>
+        <span class="oa-tag">Community building</span>
+        <span class="oa-tag">Indirect sourcing</span>
+      </div>
+      <div class="impact-meter">
+        <span style="font-size:11px;opacity:.7;margin-right:4px;">IMPACT</span>
+        <div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot active"></div><div class="impact-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overachieve Metrics -->
+  <div class="section-title" style="margin-top:8px;"><span>📈</span> Overachieve Impact — Measurable Outcomes</div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Beyond-Role Contributions — This Year</div>
+      <div class="scorecard">
+        <div class="score-item"><div class="score-num" style="color:var(--accent)">9</div><div class="score-label">Inbound leads from newsletter</div></div>
+        <div class="score-item"><div class="score-num" style="color:var(--green)">3</div><div class="score-label">Deals saved via product co-design</div></div>
+        <div class="score-item"><div class="score-num" style="color:var(--gold)">2</div><div class="score-label">Junior SCs mentored to first close</div></div>
+        <div class="score-item"><div class="score-num" style="color:var(--accent)">6</div><div class="score-label">Playbook contributions used team-wide</div></div>
+        <div class="score-item"><div class="score-num" style="color:var(--green)">$680K</div><div class="score-label">Pipeline sourced personally</div></div>
+        <div class="score-item"><div class="score-num" style="color:var(--amber)">4.8★</div><div class="score-label">Peer feedback score</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Strategic Initiatives in Flight</div>
+      <ul class="timeline">
+        <li>
+          <div class="tl-time">Jun 2026 — Upcoming</div>
+          <div class="tl-event" style="color:var(--gold);">Korea KFDA Readiness Webinar</div>
+          <div class="tl-detail">Co-presenting with Systech Product &amp; a Korean pharma customer. Target: 50 attendees, 10+ qualified leads.</div>
+        </li>
+        <li>
+          <div class="tl-time">Jul 2026</div>
+          <div class="tl-event" style="color:var(--gold);">DSCSA 2.0 White Paper</div>
+          <div class="tl-detail">Authoring Systech's definitive DSCSA interoperability guide — to be used by all SCs and as gated marketing content.</div>
+        </li>
+        <li>
+          <div class="tl-time">Aug 2026</div>
+          <div class="tl-event" style="color:var(--gold);">Pharma Customer Advisory Board Launch</div>
+          <div class="tl-detail">Organising 8 senior pharma leaders as Systech CAB — influencing product roadmap &amp; generating executive relationships.</div>
+        </li>
+        <li>
+          <div class="tl-time">Q3 2026</div>
+          <div class="tl-event" style="color:var(--gold);">SC Certification Framework Proposal</div>
+          <div class="tl-detail">Designing a structured SC onboarding + certification program — submitting to VP Sales as a retention &amp; quality initiative.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#fef3c7,#fde68a);border:2px solid var(--gold);border-radius:14px;padding:24px 28px;margin-top:20px;">
+    <div style="font-size:17px;font-weight:800;color:#92400e;margin-bottom:10px;">🏆 Principal SC → Senior / Director Track</div>
+    <div style="font-size:13px;color:#78350f;line-height:1.7;">
+      Overachieving isn't just about hitting metrics faster — it's about operating one level up before being promoted. I actively work on revenue strategy (not just supporting deals), team capability (not just my own), product direction (not just feature requests), and external brand (not just internal credibility). The goal: when the Director of Solution Consulting role opens, I've already been doing it.
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
+      <span style="background:rgba(146,64,14,.15);border:1px solid #d97706;color:#92400e;border-radius:99px;padding:4px 14px;font-size:11px;font-weight:700;">Revenue strategy input</span>
+      <span style="background:rgba(146,64,14,.15);border:1px solid #d97706;color:#92400e;border-radius:99px;padding:4px 14px;font-size:11px;font-weight:700;">Team multiplier</span>
+      <span style="background:rgba(146,64,14,.15);border:1px solid #d97706;color:#92400e;border-radius:99px;padding:4px 14px;font-size:11px;font-weight:700;">Product influence</span>
+      <span style="background:rgba(146,64,14,.15);border:1px solid #d97706;color:#92400e;border-radius:99px;padding:4px 14px;font-size:11px;font-weight:700;">External thought leadership</span>
+      <span style="background:rgba(146,64,14,.15);border:1px solid #d97706;color:#92400e;border-radius:99px;padding:4px 14px;font-size:11px;font-weight:700;">Executive relationship building</span>
+      <span style="background:rgba(146,64,14,.15);border:1px solid #d97706;color:#92400e;border-radius:99px;padding:4px 14px;font-size:11px;font-weight:700;">Inbound pipeline generation</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ SCRIPTS ═══════ -->
+<script>
+  function showTab(name) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // Pipeline Stage Donut
+  const ctx1 = document.getElementById('pipelineStageChart').getContext('2d');
+  new Chart(ctx1, {
+    type: 'doughnut',
+    data: {
+      labels: ['Discovery', 'Technical Eval', 'POC', 'Proposal', 'Negotiation'],
+      datasets: [{
+        data: [2, 3, 2, 3, 4],
+        backgroundColor: ['#60a5fa','#818cf8','#34d399','#fbbf24','#f472b6'],
+        borderWidth: 2, borderColor: '#fff'
+      }]
+    },
+    options: {
+      plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 10 } } },
+      cutout: '60%', maintainAspectRatio: false
+    }
+  });
+
+  // Solution Area Bar
+  const ctx2 = document.getElementById('solutionAreaChart').getContext('2d');
+  new Chart(ctx2, {
+    type: 'bar',
+    data: {
+      labels: ['Serialization', 'DSCSA', 'Aggregation', 'EU FMD', 'SaaS/Cloud', 'Multi-Country'],
+      datasets: [{
+        label: 'Value ($K)',
+        data: [1100, 820, 540, 410, 1100, 730],
+        backgroundColor: ['#3b82f6','#0ea5e9','#10b981','#f59e0b','#8b5cf6','#ec4899'],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 }, callback: v => '$' + v + 'K' } },
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+      },
+      maintainAspectRatio: false
+    }
+  });
+
+  // Regulatory Opportunity Bar
+  const ctx3 = document.getElementById('regHeatChart').getContext('2d');
+  new Chart(ctx3, {
+    type: 'bar',
+    data: {
+      labels: ['DSCSA', 'EU FMD', 'SFDA (SA)', 'KFDA (KR)', 'ANVISA (BR)', 'CDSCO (IN)', 'NMPA (CN)'],
+      datasets: [
+        { label: 'Pipeline ($K)', data: [1360, 540, 620, 110, 290, 140, 80], backgroundColor: 'rgba(0,119,200,.7)', borderRadius: 4 },
+        { label: 'Urgency Score', data: [90, 80, 75, 85, 65, 45, 40], backgroundColor: 'rgba(244,166,17,.7)', borderRadius: 4 }
+      ]
+    },
+    options: {
+      plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 10 } } },
+      scales: {
+        y: { beginAtZero: true, grid: { color: '#f1f5f9' }, ticks: { font: { size: 10 } } },
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+      },
+      maintainAspectRatio: false
+    }
+  });
+
+  // Animate action check toggles
+  document.querySelectorAll('.action-check:not(.done)').forEach(el => {
+    el.addEventListener('click', function() {
+      this.classList.toggle('done');
+      this.textContent = this.classList.contains('done') ? '✓' : '';
+    });
+  });
+</script>
+</body>
+</html>
