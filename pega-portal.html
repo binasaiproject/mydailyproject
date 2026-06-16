@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pega CE Portal — Chintan Jhaveri</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d1117;--surface:#161b22;--surface2:#1c2330;--border:#30363d;
+  --text:#e6edf3;--muted:#8b949e;--accent:#1f6feb;--accent2:#388bfd;
+  --green:#3fb950;--yellow:#d29922;--red:#f85149;--purple:#bc8cff;
+  --teal:#39d353;--pega:#0065cc;--pega2:#004fa3;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;overflow-x:hidden}
+
+/* ── SIDEBAR ── */
+#sidebar{
+  width:240px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:50;
+  transition:width .25s;
+}
+.sidebar-logo{
+  display:flex;align-items:center;gap:10px;padding:20px 16px 16px;
+  border-bottom:1px solid var(--border);
+}
+.pega-mark{
+  width:36px;height:36px;background:var(--pega);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;color:#fff;letter-spacing:-0.5px;flex-shrink:0;
+}
+.sidebar-logo-text{font-size:13px;font-weight:700;color:var(--text);line-height:1.2}
+.sidebar-logo-text span{display:block;font-size:10px;font-weight:400;color:var(--muted)}
+.sidebar-user{
+  display:flex;align-items:center;gap:10px;padding:14px 16px;
+  border-bottom:1px solid var(--border);
+}
+.avatar{
+  width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#1f6feb,#bc8cff);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.user-info{font-size:12px;line-height:1.4}
+.user-info strong{display:block;color:var(--text)}
+.user-info span{color:var(--muted);font-size:10px}
+nav{padding:12px 8px;flex:1;overflow-y:auto}
+.nav-section{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 8px 6px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;
+  cursor:pointer;font-size:13px;color:var(--muted);transition:all .15s;margin-bottom:2px;
+  border:none;background:none;width:100%;text-align:left;
+}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:rgba(31,111,235,.15);color:var(--accent2);font-weight:600}
+.nav-item .icon{width:18px;text-align:center;font-size:15px;flex-shrink:0}
+.nav-badge{
+  margin-left:auto;background:var(--red);color:#fff;font-size:9px;
+  font-weight:700;padding:1px 5px;border-radius:10px;
+}
+.sidebar-footer{padding:12px 16px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)}
+
+/* ── MAIN ── */
+#main{margin-left:240px;flex:1;min-height:100vh;display:flex;flex-direction:column}
+.topbar{
+  height:56px;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 24px;
+  position:sticky;top:0;z-index:40;
+}
+.topbar-left{display:flex;align-items:center;gap:16px}
+.page-title{font-size:15px;font-weight:600;color:var(--text)}
+.breadcrumb{font-size:12px;color:var(--muted)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.tb-btn{
+  background:var(--surface2);border:1px solid var(--border);color:var(--text);
+  padding:6px 12px;border-radius:6px;font-size:12px;cursor:pointer;transition:all .15s;
+}
+.tb-btn:hover{border-color:var(--accent);color:var(--accent2)}
+.notif{position:relative}
+.notif-dot{position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid var(--surface)}
+
+.page{display:none;padding:24px;animation:fadeIn .2s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CARDS ── */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;
+}
+.card-title{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;font-weight:600}
+
+/* ── KPI CARDS ── */
+.kpi{display:flex;flex-direction:column;gap:4px}
+.kpi-val{font-size:28px;font-weight:700;color:var(--text);line-height:1}
+.kpi-label{font-size:12px;color:var(--muted)}
+.kpi-delta{font-size:11px;margin-top:4px}
+.kpi-delta.up{color:var(--green)}
+.kpi-delta.down{color:var(--red)}
+.kpi-delta.warn{color:var(--yellow)}
+
+/* ── PIPELINE ── */
+.pipe-bar-wrap{margin-top:8px}
+.pipe-stage{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12px}
+.pipe-stage-label{width:120px;color:var(--muted);flex-shrink:0}
+.pipe-bar-bg{flex:1;background:var(--surface2);border-radius:4px;height:8px}
+.pipe-bar{height:8px;border-radius:4px;transition:width .6s ease}
+.pipe-val{width:70px;text-align:right;font-weight:600;color:var(--text);flex-shrink:0}
+.pipe-count{width:24px;text-align:center;color:var(--muted);flex-shrink:0}
+
+/* ── ACTIVITY FEED ── */
+.activity-list{display:flex;flex-direction:column;gap:0}
+.activity-item{
+  display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);
+}
+.activity-item:last-child{border-bottom:none}
+.act-icon{
+  width:32px;height:32px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px;
+}
+.act-body{flex:1}
+.act-title{font-size:13px;color:var(--text);line-height:1.4}
+.act-title strong{color:var(--accent2)}
+.act-meta{font-size:11px;color:var(--muted);margin-top:3px}
+.act-time{font-size:11px;color:var(--muted);flex-shrink:0;white-space:nowrap}
+
+/* ── ACCOUNT CARDS ── */
+.account-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  overflow:hidden;transition:all .2s;cursor:pointer;
+}
+.account-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.account-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px}
+.account-logo{
+  width:44px;height:44px;border-radius:8px;display:flex;align-items:center;
+  justify-content:center;font-size:18px;flex-shrink:0;
+}
+.account-info{flex:1}
+.account-name{font-size:15px;font-weight:700;color:var(--text)}
+.account-type{font-size:11px;color:var(--muted);margin-top:2px}
+.account-badge{
+  font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px;letter-spacing:.05em;
+}
+.badge-primary{background:rgba(31,111,235,.2);color:var(--accent2)}
+.badge-winback{background:rgba(188,140,255,.2);color:var(--purple)}
+.badge-green{background:rgba(63,185,80,.2);color:var(--green)}
+.badge-yellow{background:rgba(210,153,34,.2);color:var(--yellow)}
+.badge-red{background:rgba(248,81,73,.2);color:var(--red)}
+.account-body{padding:16px 20px}
+.account-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.acct-stat-val{font-size:18px;font-weight:700;color:var(--text)}
+.acct-stat-label{font-size:10px;color:var(--muted);margin-top:2px}
+.health-bar-wrap{margin-bottom:12px}
+.health-bar-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px}
+.health-bar-bg{background:var(--surface2);border-radius:4px;height:6px}
+.health-bar{height:6px;border-radius:4px}
+.contacts-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.contact-chip{
+  display:flex;align-items:center;gap:6px;background:var(--surface2);
+  border:1px solid var(--border);border-radius:20px;padding:4px 10px 4px 4px;font-size:11px;
+}
+.contact-chip .mini-av{
+  width:20px;height:20px;border-radius:50%;background:var(--pega);
+  display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;
+}
+.next-steps{margin-top:12px}
+.step-item{
+  display:flex;align-items:flex-start;gap:8px;padding:6px 0;
+  border-bottom:1px solid var(--border);font-size:12px;
+}
+.step-item:last-child{border-bottom:none}
+.step-icon{font-size:14px;flex-shrink:0;margin-top:1px}
+.step-text{color:var(--muted);line-height:1.4}
+.step-text strong{color:var(--text)}
+.step-due{
+  margin-left:auto;font-size:10px;padding:2px 6px;border-radius:4px;
+  white-space:nowrap;flex-shrink:0;
+}
+.due-soon{background:rgba(210,153,34,.15);color:var(--yellow)}
+.due-ok{background:rgba(63,185,80,.1);color:var(--green)}
+.due-overdue{background:rgba(248,81,73,.15);color:var(--red)}
+
+/* ── OPPORTUNITY ROW ── */
+.opp-table{width:100%;border-collapse:collapse;font-size:12px}
+.opp-table th{text-align:left;padding:8px 12px;color:var(--muted);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border)}
+.opp-table td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text)}
+.opp-table tr:last-child td{border-bottom:none}
+.opp-table tr:hover td{background:var(--surface2)}
+.stage-pill{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
+.stage-disco{background:rgba(139,148,158,.15);color:var(--muted)}
+.stage-prop{background:rgba(31,111,235,.2);color:var(--accent2)}
+.stage-nego{background:rgba(210,153,34,.2);color:var(--yellow)}
+.stage-close{background:rgba(63,185,80,.2);color:var(--green)}
+
+/* ── AI AGENTS PAGE ── */
+.agent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.agent-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  overflow:hidden;transition:all .25s;
+}
+.agent-card:hover{border-color:var(--purple);box-shadow:0 0 0 1px var(--purple),0 8px 32px rgba(188,140,255,.1)}
+.agent-head{
+  padding:20px;background:linear-gradient(135deg,var(--surface2),var(--surface));
+  border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:14px;
+}
+.agent-icon{
+  width:48px;height:48px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;font-size:22px;flex-shrink:0;
+}
+.agent-head-text{flex:1}
+.agent-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
+.agent-tagline{font-size:12px;color:var(--muted);line-height:1.4}
+.agent-status{
+  display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:600;
+  padding:3px 8px;border-radius:10px;margin-top:8px;
+}
+.agent-status::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.8}
+.status-live{background:rgba(63,185,80,.15);color:var(--green)}
+.status-demo{background:rgba(31,111,235,.15);color:var(--accent2)}
+.status-beta{background:rgba(210,153,34,.15);color:var(--yellow)}
+.agent-body{padding:20px}
+.agent-desc{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:16px}
+.agent-tasks{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.agent-task{
+  display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text);
+  background:var(--surface2);border-radius:6px;padding:8px 10px;
+}
+.agent-task .task-check{color:var(--green);font-size:14px;flex-shrink:0}
+.agent-run-btn{
+  width:100%;background:linear-gradient(135deg,rgba(31,111,235,.2),rgba(188,140,255,.15));
+  border:1px solid rgba(31,111,235,.4);color:var(--accent2);
+  padding:10px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;
+  transition:all .2s;text-align:center;
+}
+.agent-run-btn:hover{background:linear-gradient(135deg,rgba(31,111,235,.35),rgba(188,140,255,.25));border-color:var(--accent2)}
+
+/* Terminal / demo output */
+.terminal{
+  background:#0d1117;border:1px solid var(--border);border-radius:8px;
+  padding:14px;font-family:'Courier New',monospace;font-size:11px;
+  color:#3fb950;line-height:1.7;margin-top:12px;min-height:80px;
+  display:none;
+}
+.terminal.active{display:block}
+.terminal-line{opacity:0;animation:typeIn .2s ease forwards}
+@keyframes typeIn{to{opacity:1}}
+.t-muted{color:var(--muted)}
+.t-accent{color:var(--accent2)}
+.t-yellow{color:var(--yellow)}
+.t-purple{color:var(--purple)}
+
+/* ── INTELLIGENCE PAGE ── */
+.intel-item{
+  padding:14px 0;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:flex-start;
+}
+.intel-item:last-child{border-bottom:none}
+.intel-tag{
+  font-size:9px;font-weight:700;padding:3px 7px;border-radius:4px;letter-spacing:.06em;
+  text-transform:uppercase;flex-shrink:0;margin-top:3px;
+}
+.tag-risk{background:rgba(248,81,73,.15);color:var(--red)}
+.tag-opp{background:rgba(63,185,80,.15);color:var(--green)}
+.tag-intel{background:rgba(31,111,235,.15);color:var(--accent2)}
+.tag-event{background:rgba(188,140,255,.15);color:var(--purple)}
+.intel-text{flex:1;font-size:13px;color:var(--text);line-height:1.5}
+.intel-text span{color:var(--muted);font-size:11px;display:block;margin-top:3px}
+
+/* ── SECTION HEADINGS ── */
+.section-heading{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;
+}
+.section-heading h2{font-size:16px;font-weight:700;color:var(--text)}
+.section-heading p{font-size:12px;color:var(--muted);margin-top:2px}
+.section-btn{
+  background:transparent;border:1px solid var(--border);color:var(--muted);
+  padding:6px 12px;border-radius:6px;font-size:11px;cursor:pointer;transition:all .15s;
+}
+.section-btn:hover{border-color:var(--accent);color:var(--accent2)}
+
+/* ── QUOTA RING ── */
+.quota-ring-wrap{display:flex;align-items:center;gap:20px;padding:8px 0}
+.ring{position:relative;width:90px;height:90px;flex-shrink:0}
+.ring svg{transform:rotate(-90deg)}
+.ring-text{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  text-align:center;
+}
+.ring-pct{font-size:18px;font-weight:700;color:var(--text)}
+.ring-sub{font-size:9px;color:var(--muted)}
+.quota-details{flex:1}
+.quota-row{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid var(--border)}
+.quota-row:last-child{border-bottom:none}
+.quota-row span:first-child{color:var(--muted)}
+.quota-row span:last-child{font-weight:600;color:var(--text)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  #sidebar{width:60px}
+  .sidebar-logo-text,.user-info,.nav-item span:not(.icon){display:none}
+  .nav-badge{display:none}
+  #main{margin-left:60px}
+  .g4{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .page{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ SIDEBAR ════════════ -->
+<aside id="sidebar">
+  <div class="sidebar-logo">
+    <div class="pega-mark">P</div>
+    <div class="sidebar-logo-text">Pega CE Portal<span>Enterprise Sales</span></div>
+  </div>
+  <div class="sidebar-user">
+    <div class="avatar">CJ</div>
+    <div class="user-info">
+      <strong>Chintan Jhaveri</strong>
+      <span>Client Executive · Healthcare</span>
+    </div>
+  </div>
+  <nav>
+    <div class="nav-section">Main</div>
+    <button class="nav-item active" onclick="showPage('dashboard',this)">
+      <span class="icon">⬛</span><span>Dashboard</span>
+    </button>
+    <button class="nav-item" onclick="showPage('accounts',this)">
+      <span class="icon">🏢</span><span>Accounts</span>
+    </button>
+    <button class="nav-item" onclick="showPage('pipeline',this)">
+      <span class="icon">📊</span><span>Pipeline</span>
+    </button>
+    <button class="nav-item" onclick="showPage('ai-agents',this)">
+      <span class="icon">🤖</span><span>AI Agents</span>
+      <span class="nav-badge">NEW</span>
+    </button>
+
+    <div class="nav-section">Intelligence</div>
+    <button class="nav-item" onclick="showPage('intel',this)">
+      <span class="icon">🧠</span><span>Market Intel</span>
+    </button>
+    <button class="nav-item" onclick="showPage('activities',this)">
+      <span class="icon">📅</span><span>Activities</span>
+      <span class="nav-badge">3</span>
+    </button>
+
+    <div class="nav-section">Settings</div>
+    <button class="nav-item">
+      <span class="icon">⚙️</span><span>Preferences</span>
+    </button>
+  </nav>
+  <div class="sidebar-footer">Pega Cloud · Q2 FY26</div>
+</aside>
+
+<!-- ════════════ MAIN ════════════ -->
+<div id="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="page-title" id="topbar-title">Dashboard</span>
+      <span class="breadcrumb" id="topbar-crumb">Home / Overview</span>
+    </div>
+    <div class="topbar-right">
+      <button class="tb-btn">+ New Opportunity</button>
+      <button class="tb-btn notif">🔔<span class="notif-dot"></span></button>
+      <div class="avatar" style="width:32px;height:32px;font-size:12px;cursor:pointer">CJ</div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: DASHBOARD ══ -->
+  <div class="page active" id="page-dashboard">
+    <div style="margin-bottom:20px">
+      <h1 style="font-size:22px;font-weight:700">Good morning, Chintan 👋</h1>
+      <p style="color:var(--muted);font-size:13px;margin-top:4px">Monday, June 16, 2026 · Q2 FY26 · 47 days to quarter close</p>
+    </div>
+
+    <!-- KPI Row -->
+    <div class="grid g4" style="margin-bottom:20px">
+      <div class="card kpi">
+        <div class="card-title">Total Pipeline</div>
+        <div class="kpi-val">$14.2M</div>
+        <div class="kpi-label">Weighted: $7.8M</div>
+        <div class="kpi-delta up">▲ 18% vs Q1</div>
+      </div>
+      <div class="card kpi">
+        <div class="card-title">Quota Attainment</div>
+        <div class="kpi-val">67%</div>
+        <div class="kpi-label">$4.7M of $7.0M</div>
+        <div class="kpi-delta warn">⚠ Pace tracking short</div>
+      </div>
+      <div class="card kpi">
+        <div class="card-title">Active Accounts</div>
+        <div class="kpi-val">3</div>
+        <div class="kpi-label">BCBS NJ · Humana · UPMC</div>
+        <div class="kpi-delta up">▲ 2 win-back active</div>
+      </div>
+      <div class="card kpi">
+        <div class="card-title">Open Opportunities</div>
+        <div class="kpi-val">7</div>
+        <div class="kpi-label">Across all accounts</div>
+        <div class="kpi-delta up">▲ 2 new this month</div>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-bottom:20px">
+
+      <!-- Pipeline by Stage -->
+      <div class="card">
+        <div class="card-title">Pipeline by Stage</div>
+        <div class="pipe-bar-wrap">
+          <div class="pipe-stage">
+            <div class="pipe-stage-label">Discovery</div>
+            <div class="pipe-bar-bg"><div class="pipe-bar" style="width:30%;background:#8b949e"></div></div>
+            <div class="pipe-count">2</div>
+            <div class="pipe-val">$2.1M</div>
+          </div>
+          <div class="pipe-stage">
+            <div class="pipe-stage-label">Proposal</div>
+            <div class="pipe-bar-bg"><div class="pipe-bar" style="width:55%;background:var(--accent)"></div></div>
+            <div class="pipe-count">3</div>
+            <div class="pipe-val">$6.4M</div>
+          </div>
+          <div class="pipe-stage">
+            <div class="pipe-stage-label">Negotiation</div>
+            <div class="pipe-bar-bg"><div class="pipe-bar" style="width:38%;background:var(--yellow)"></div></div>
+            <div class="pipe-count">1</div>
+            <div class="pipe-val">$3.2M</div>
+          </div>
+          <div class="pipe-stage">
+            <div class="pipe-stage-label">Commit / Close</div>
+            <div class="pipe-bar-bg"><div class="pipe-bar" style="width:22%;background:var(--green)"></div></div>
+            <div class="pipe-count">1</div>
+            <div class="pipe-val">$2.5M</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;gap:20px;font-size:12px">
+          <div><div style="color:var(--muted)">Best Case</div><div style="font-weight:700;color:var(--text)">$11.1M</div></div>
+          <div><div style="color:var(--muted)">Commit</div><div style="font-weight:700;color:var(--green)">$5.7M</div></div>
+          <div><div style="color:var(--muted)">Closed Won YTD</div><div style="font-weight:700;color:var(--accent2)">$4.7M</div></div>
+        </div>
+      </div>
+
+      <!-- Quota Ring + Detail -->
+      <div class="card">
+        <div class="card-title">Quota Attainment · Q2 FY26</div>
+        <div class="quota-ring-wrap">
+          <div class="ring">
+            <svg width="90" height="90" viewBox="0 0 90 90">
+              <circle cx="45" cy="45" r="36" fill="none" stroke="#30363d" stroke-width="8"/>
+              <circle cx="45" cy="45" r="36" fill="none" stroke="var(--accent)" stroke-width="8"
+                stroke-dasharray="226.2" stroke-dashoffset="74.6" stroke-linecap="round"/>
+            </svg>
+            <div class="ring-text"><div class="ring-pct">67%</div><div class="ring-sub">of quota</div></div>
+          </div>
+          <div class="quota-details">
+            <div class="quota-row"><span>Annual Quota</span><span>$7.0M</span></div>
+            <div class="quota-row"><span>Closed Won YTD</span><span style="color:var(--green)">$4.7M</span></div>
+            <div class="quota-row"><span>Q2 Remaining</span><span style="color:var(--yellow)">$2.3M</span></div>
+            <div class="quota-row"><span>Commission Rate</span><span>Uncapped + Accelerator</span></div>
+            <div class="quota-row"><span>Rank · NA</span><span style="color:var(--accent2)">#3 of 18</span></div>
+          </div>
+        </div>
+        <div style="margin-top:16px;background:rgba(63,185,80,.08);border:1px solid rgba(63,185,80,.2);border-radius:8px;padding:10px 12px;font-size:12px">
+          <span style="color:var(--green);font-weight:600">🎯 Path to 100%:</span>
+          <span style="color:var(--muted);margin-left:6px">Close BCBS NJ Workflow deal ($2.5M) + Humana re-engage proposal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <!-- Activity Feed -->
+      <div class="card">
+        <div class="section-heading">
+          <div><h2>Recent Activity</h2></div>
+          <button class="section-btn" onclick="showPage('activities',document.querySelector('[onclick*=activities]'))">View All</button>
+        </div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="act-icon" style="background:rgba(31,111,235,.15)">📧</div>
+            <div class="act-body">
+              <div class="act-title">Sent exec briefing to <strong>Sharon Kaufman</strong> · BCBS NJ CIO</div>
+              <div class="act-meta">Workflow Automation + GenAI use cases attached</div>
+            </div>
+            <div class="act-time">2h ago</div>
+          </div>
+          <div class="activity-item">
+            <div class="act-icon" style="background:rgba(188,140,255,.15)">📞</div>
+            <div class="act-body">
+              <div class="act-title">Discovery call logged · <strong>UPMC</strong> — IT Transformation</div>
+              <div class="act-meta">CTO aligned on intelligent automation roadmap</div>
+            </div>
+            <div class="act-time">Yesterday</div>
+          </div>
+          <div class="activity-item">
+            <div class="act-icon" style="background:rgba(63,185,80,.15)">✅</div>
+            <div class="act-body">
+              <div class="act-title">Proposal submitted · <strong>BCBS NJ</strong> — Member Journey</div>
+              <div class="act-meta">$3.2M multi-year deal · Legal review underway</div>
+            </div>
+            <div class="act-time">Jun 13</div>
+          </div>
+          <div class="activity-item">
+            <div class="act-icon" style="background:rgba(210,153,34,.15)">🎤</div>
+            <div class="act-body">
+              <div class="act-title">Spoke at <strong>HIMSS 2026</strong> — AI in Payer Operations</div>
+              <div class="act-meta">150+ attendees · 12 new C-suite connections</div>
+            </div>
+            <div class="act-time">Jun 10</div>
+          </div>
+          <div class="activity-item">
+            <div class="act-icon" style="background:rgba(248,81,73,.15)">⚠️</div>
+            <div class="act-body">
+              <div class="act-title"><strong>Humana</strong> champion change — new SVP Operations</div>
+              <div class="act-meta">AI Agent triggered re-engagement sequence</div>
+            </div>
+            <div class="act-time">Jun 9</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- This Week -->
+      <div class="card">
+        <div class="section-heading">
+          <div><h2>This Week</h2><p style="font-size:11px;color:var(--muted)">June 16–20, 2026</p></div>
+          <button class="section-btn">+ Add Task</button>
+        </div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="act-icon" style="background:rgba(31,111,235,.15)">📅</div>
+            <div class="act-body">
+              <div class="act-title">EBC Prep — <strong>BCBS NJ</strong> Executive Briefing</div>
+              <div class="act-meta">Agenda: Pega GenAI + Claims Automation demo</div>
+            </div>
+            <div class="act-time" style="color:var(--yellow)">Today</div>
+          </div>
+          <div class="activity-item">
+            <div class="act-icon" style="background:rgba(188,140,255,.15)">🤝</div>
+            <div class="act-body">
+              <div class="act-title">C-suite intro · <strong>UPMC</strong> — Dr. Leslie Davis CFO</div>
+              <div class="act-meta">Focus: ROI on prior auth + member enrollment automation</div>
+            </div>
+            <div class="act-time">Tue</div>
+          </div>
+          <div class="activity-item">
+            <div class="act-icon" style="background:rgba(63,185,80,.15)">📝</div>
+            <div class="act-body">
+              <div class="act-title">QBR prep — review MEDDPICC scorecard all accounts</div>
+              <div class="act-meta">Submit to VP Sales by EOD Wednesday</div>
+            </div>
+            <div class="act-time">Wed</div>
+          </div>
+          <div class="activity-item">
+            <div class="act-icon" style="background:rgba(210,153,34,.15)">✈️</div>
+            <div class="act-body">
+              <div class="act-title"><strong>Humana</strong> on-site visit · Louisville, KY</div>
+              <div class="act-meta">New SVP intro + win-back positioning session</div>
+            </div>
+            <div class="act-time">Thu</div>
+          </div>
+          <div class="activity-item">
+            <div class="act-icon" style="background:rgba(31,111,235,.15)">🧠</div>
+            <div class="act-body">
+              <div class="act-title">AI Agents demo prep — internal enablement session</div>
+              <div class="act-meta">Showcasing Pega GenAI workflow automation use cases</div>
+            </div>
+            <div class="act-time">Fri</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: ACCOUNTS ══ -->
+  <div class="page" id="page-accounts">
+    <div style="margin-bottom:20px">
+      <h1 style="font-size:22px;font-weight:700">Account Portfolio</h1>
+      <p style="color:var(--muted);font-size:13px;margin-top:4px">3 strategic accounts · 1 primary · 2 win-back · $14.2M total pipeline</p>
+    </div>
+
+    <!-- BCBS NJ -->
+    <div class="account-card" style="margin-bottom:20px">
+      <div class="account-header">
+        <div class="account-logo" style="background:linear-gradient(135deg,#003087,#0057a8)">🏥</div>
+        <div class="account-info">
+          <div class="account-name">Blue Cross Blue Shield of New Jersey</div>
+          <div class="account-type">Newark, NJ · Payer · ~3.6M members · $11B revenue</div>
+        </div>
+        <span class="account-badge badge-primary">● PRIMARY ACCOUNT</span>
+      </div>
+      <div class="account-body">
+        <div class="account-stats">
+          <div><div class="acct-stat-val" style="color:var(--accent2)">$8.1M</div><div class="acct-stat-label">Total Pipeline</div></div>
+          <div><div class="acct-stat-val" style="color:var(--green)">$3.2M</div><div class="acct-stat-label">In Negotiation</div></div>
+          <div><div class="acct-stat-val">87</div><div class="acct-stat-label">Relationship Score</div></div>
+        </div>
+
+        <div class="health-bar-wrap">
+          <div class="health-bar-label"><span>Account Health</span><span style="color:var(--green)">Strong</span></div>
+          <div class="health-bar-bg"><div class="health-bar" style="width:87%;background:var(--green)"></div></div>
+        </div>
+
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Key Contacts</div>
+        <div class="contacts-row">
+          <div class="contact-chip"><div class="mini-av">SK</div>Sharon Kaufman · CIO</div>
+          <div class="contact-chip"><div class="mini-av">MR</div>Michael Roth · VP Digital</div>
+          <div class="contact-chip"><div class="mini-av">PD</div>Priya Desai · CMO</div>
+          <div class="contact-chip"><div class="mini-av">TH</div>Tom Harrington · CFO</div>
+        </div>
+
+        <div style="margin-top:16px">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Active Opportunities</div>
+          <table class="opp-table">
+            <thead>
+              <tr><th>Opportunity</th><th>Stage</th><th>Value</th><th>Close</th><th>MEDDPICC</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Member Journey Automation</strong><br><span style="color:var(--muted)">Pega GenAI + Workflow</span></td>
+                <td><span class="stage-pill stage-nego">Negotiation</span></td>
+                <td style="color:var(--green);font-weight:700">$3.2M</td>
+                <td>Jul 31</td>
+                <td><span style="color:var(--yellow)">78%</span></td>
+              </tr>
+              <tr>
+                <td><strong>Prior Auth Decisioning</strong><br><span style="color:var(--muted)">AI-powered automation</span></td>
+                <td><span class="stage-pill stage-prop">Proposal</span></td>
+                <td style="font-weight:700">$2.8M</td>
+                <td>Sep 15</td>
+                <td><span style="color:var(--accent2)">62%</span></td>
+              </tr>
+              <tr>
+                <td><strong>Claims Intelligence Platform</strong><br><span style="color:var(--muted)">ML + Pega Infinity</span></td>
+                <td><span class="stage-pill stage-disco">Discovery</span></td>
+                <td style="font-weight:700">$2.1M</td>
+                <td>Q4 FY26</td>
+                <td><span style="color:var(--muted)">35%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="next-steps">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;margin-top:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Next Steps</div>
+          <div class="step-item">
+            <div class="step-icon">📧</div>
+            <div class="step-text"><strong>Send legal redlines</strong> on Member Journey MSA to Sharon Kaufman</div>
+            <div class="step-due due-overdue">Overdue</div>
+          </div>
+          <div class="step-item">
+            <div class="step-icon">📅</div>
+            <div class="step-text"><strong>EBC at Pega Cambridge HQ</strong> — CIO + VP Digital confirmed</div>
+            <div class="step-due due-soon">Jun 19</div>
+          </div>
+          <div class="step-item">
+            <div class="step-icon">🧠</div>
+            <div class="step-text"><strong>Run AI Agents demo</strong> — Prior Auth + Claims use cases for CIO</div>
+            <div class="step-due due-soon">Jun 20</div>
+          </div>
+          <div class="step-item">
+            <div class="step-icon">🤝</div>
+            <div class="step-text"><strong>Expand footprint</strong> — Intro to COO via CIO network (Tom Harrington warmup)</div>
+            <div class="step-due due-ok">Jun 27</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WIN-BACK: HUMANA -->
+    <div class="account-card" style="margin-bottom:20px">
+      <div class="account-header">
+        <div class="account-logo" style="background:linear-gradient(135deg,#00783e,#00a658)">🔄</div>
+        <div class="account-info">
+          <div class="account-name">Humana Inc.</div>
+          <div class="account-type">Louisville, KY · Payer · ~17M members · $106B revenue · Churned FY23</div>
+        </div>
+        <span class="account-badge badge-winback">↩ WIN-BACK</span>
+      </div>
+      <div class="account-body">
+        <div class="account-stats">
+          <div><div class="acct-stat-val" style="color:var(--purple)">$3.8M</div><div class="acct-stat-label">Target Pipeline</div></div>
+          <div><div class="acct-stat-val" style="color:var(--yellow)">$0</div><div class="acct-stat-label">In Proposal</div></div>
+          <div><div class="acct-stat-val">42</div><div class="acct-stat-label">Relationship Score</div></div>
+        </div>
+
+        <div class="health-bar-wrap">
+          <div class="health-bar-label"><span>Re-engagement Health</span><span style="color:var(--yellow)">Building</span></div>
+          <div class="health-bar-bg"><div class="health-bar" style="width:42%;background:var(--yellow)"></div></div>
+        </div>
+
+        <div style="background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.2);border-radius:8px;padding:10px 12px;font-size:12px;margin-bottom:14px">
+          <span style="color:var(--red);font-weight:600">⚠ Churn Context:</span>
+          <span style="color:var(--muted);margin-left:6px">Humana moved to Salesforce + ServiceNow in FY23 citing implementation complexity. New SVP Operations (appointed May 2026) is a known Pega advocate from prior employer (Anthem).</span>
+        </div>
+
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Key Contacts</div>
+        <div class="contacts-row">
+          <div class="contact-chip"><div class="mini-av" style="background:var(--yellow)">JW</div>James Wu · SVP Operations <span style="color:var(--green);margin-left:4px">★ New</span></div>
+          <div class="contact-chip"><div class="mini-av">LC</div>Laura Chen · CTO</div>
+          <div class="contact-chip"><div class="mini-av">RB</div>Randy Brooks · VP IT</div>
+        </div>
+
+        <div style="margin-top:16px">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Win-Back Opportunities</div>
+          <table class="opp-table">
+            <thead>
+              <tr><th>Opportunity</th><th>Stage</th><th>Value</th><th>Close</th><th>MEDDPICC</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Medicare Advantage Enrollment</strong><br><span style="color:var(--muted)">AI decisioning + workflow</span></td>
+                <td><span class="stage-pill stage-disco">Discovery</span></td>
+                <td style="font-weight:700">$2.2M</td>
+                <td>Q3 FY26</td>
+                <td><span style="color:var(--muted)">28%</span></td>
+              </tr>
+              <tr>
+                <td><strong>Provider Network Automation</strong><br><span style="color:var(--muted)">Pega Infinity re-platform</span></td>
+                <td><span class="stage-pill stage-disco">Discovery</span></td>
+                <td style="font-weight:700">$1.6M</td>
+                <td>Q4 FY26</td>
+                <td><span style="color:var(--muted)">18%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="next-steps">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;margin-top:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Win-Back Playbook</div>
+          <div class="step-item">
+            <div class="step-icon">✈️</div>
+            <div class="step-text"><strong>On-site meeting — James Wu (SVP Ops)</strong> · Win-back positioning + ROI comparison vs current stack</div>
+            <div class="step-due due-soon">Jun 19</div>
+          </div>
+          <div class="step-item">
+            <div class="step-icon">📊</div>
+            <div class="step-text"><strong>Build competitive displacement deck</strong> — Pega vs Salesforce/ServiceNow for Payer ops</div>
+            <div class="step-due due-soon">Jun 20</div>
+          </div>
+          <div class="step-item">
+            <div class="step-icon">🤖</div>
+            <div class="step-text"><strong>Run AI Agents automation demo</strong> — Medicare Advantage enrollment use case</div>
+            <div class="step-due due-ok">Jun 25</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WIN-BACK: UPMC -->
+    <div class="account-card" style="margin-bottom:20px">
+      <div class="account-header">
+        <div class="account-logo" style="background:linear-gradient(135deg,#002d62,#0057a8)">🔄</div>
+        <div class="account-info">
+          <div class="account-name">UPMC (University of Pittsburgh Medical Center)</div>
+          <div class="account-type">Pittsburgh, PA · Integrated Payer-Provider · 4M members · $28B revenue · Lapsed FY22</div>
+        </div>
+        <span class="account-badge badge-winback">↩ WIN-BACK</span>
+      </div>
+      <div class="account-body">
+        <div class="account-stats">
+          <div><div class="acct-stat-val" style="color:var(--purple)">$2.3M</div><div class="acct-stat-label">Target Pipeline</div></div>
+          <div><div class="acct-stat-val" style="color:var(--accent2)">$1.1M</div><div class="acct-stat-label">In Discovery</div></div>
+          <div><div class="acct-stat-val">58</div><div class="acct-stat-label">Relationship Score</div></div>
+        </div>
+
+        <div class="health-bar-wrap">
+          <div class="health-bar-label"><span>Re-engagement Health</span><span style="color:var(--accent2)">Progressing</span></div>
+          <div class="health-bar-bg"><div class="health-bar" style="width:58%;background:var(--accent)"></div></div>
+        </div>
+
+        <div style="background:rgba(31,111,235,.08);border:1px solid rgba(31,111,235,.2);border-radius:8px;padding:10px 12px;font-size:12px;margin-bottom:14px">
+          <span style="color:var(--accent2);font-weight:600">💡 Re-entry Signal:</span>
+          <span style="color:var(--muted);margin-left:6px">UPMC CFO Dr. Leslie Davis quoted in Modern Healthcare (May 2026): "We're evaluating AI-native workflow platforms — our legacy systems can't support scale." Strong opening for Pega GenAI pitch.</span>
+        </div>
+
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Key Contacts</div>
+        <div class="contacts-row">
+          <div class="contact-chip"><div class="mini-av" style="background:var(--accent)">LD</div>Dr. Leslie Davis · CFO</div>
+          <div class="contact-chip"><div class="mini-av">AK</div>Anil Kumar · CTO</div>
+          <div class="contact-chip"><div class="mini-av">SM</div>Susan Mitchell · VP Ops</div>
+        </div>
+
+        <div style="margin-top:16px">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Re-entry Opportunities</div>
+          <table class="opp-table">
+            <thead>
+              <tr><th>Opportunity</th><th>Stage</th><th>Value</th><th>Close</th><th>MEDDPICC</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Clinical Workflow Intelligence</strong><br><span style="color:var(--muted)">Pega GenAI + decisioning</span></td>
+                <td><span class="stage-pill stage-disco">Discovery</span></td>
+                <td style="font-weight:700">$1.1M</td>
+                <td>Q3 FY26</td>
+                <td><span style="color:var(--accent2)">44%</span></td>
+              </tr>
+              <tr>
+                <td><strong>Population Health Automation</strong><br><span style="color:var(--muted)">Payer + Provider integration</span></td>
+                <td><span class="stage-pill stage-disco">Discovery</span></td>
+                <td style="font-weight:700">$1.2M</td>
+                <td>Q4 FY26</td>
+                <td><span style="color:var(--muted)">22%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="next-steps">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;margin-top:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Next Steps</div>
+          <div class="step-item">
+            <div class="step-icon">🤝</div>
+            <div class="step-text"><strong>CFO intro meeting — Dr. Leslie Davis</strong> · ROI framing on intelligent automation</div>
+            <div class="step-due due-soon">Jun 17</div>
+          </div>
+          <div class="step-item">
+            <div class="step-icon">📋</div>
+            <div class="step-text"><strong>Submit Discovery questionnaire</strong> to Anil Kumar — current tech stack audit</div>
+            <div class="step-due due-soon">Jun 21</div>
+          </div>
+          <div class="step-item">
+            <div class="step-icon">📰</div>
+            <div class="step-text"><strong>Share Modern Healthcare thought leadership piece</strong> + Pega GenAI brief to Dr. Davis</div>
+            <div class="step-due due-ok">Jun 23</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: PIPELINE ══ -->
+  <div class="page" id="page-pipeline">
+    <div style="margin-bottom:20px">
+      <h1 style="font-size:22px;font-weight:700">Pipeline Overview</h1>
+      <p style="color:var(--muted);font-size:13px;margin-top:4px">All opportunities · Q2–Q4 FY26 · MEDDPICC qualified</p>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-title">All Active Opportunities</div>
+      <table class="opp-table">
+        <thead>
+          <tr><th>Account</th><th>Opportunity</th><th>Stage</th><th>Value</th><th>Close Date</th><th>MEDDPICC %</th><th>Next Action</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>BCBS NJ</strong></td>
+            <td>Member Journey Automation</td>
+            <td><span class="stage-pill stage-nego">Negotiation</span></td>
+            <td style="color:var(--green);font-weight:700">$3.2M</td>
+            <td>Jul 31 ⚠️</td>
+            <td><span style="color:var(--yellow)">78%</span></td>
+            <td>Send redlines</td>
+          </tr>
+          <tr>
+            <td><strong>BCBS NJ</strong></td>
+            <td>Prior Auth Decisioning AI</td>
+            <td><span class="stage-pill stage-prop">Proposal</span></td>
+            <td style="font-weight:700">$2.8M</td>
+            <td>Sep 15</td>
+            <td><span style="color:var(--accent2)">62%</span></td>
+            <td>EBC Jun 19</td>
+          </tr>
+          <tr>
+            <td><strong>BCBS NJ</strong></td>
+            <td>Claims Intelligence Platform</td>
+            <td><span class="stage-pill stage-disco">Discovery</span></td>
+            <td style="font-weight:700">$2.1M</td>
+            <td>Q4 FY26</td>
+            <td><span style="color:var(--muted)">35%</span></td>
+            <td>Needs sponsor</td>
+          </tr>
+          <tr>
+            <td><strong>Humana</strong></td>
+            <td>Medicare Advantage Enrollment</td>
+            <td><span class="stage-pill stage-disco">Discovery</span></td>
+            <td style="font-weight:700">$2.2M</td>
+            <td>Q3 FY26</td>
+            <td><span style="color:var(--muted)">28%</span></td>
+            <td>On-site Jun 19</td>
+          </tr>
+          <tr>
+            <td><strong>Humana</strong></td>
+            <td>Provider Network Automation</td>
+            <td><span class="stage-pill stage-disco">Discovery</span></td>
+            <td style="font-weight:700">$1.6M</td>
+            <td>Q4 FY26</td>
+            <td><span style="color:var(--muted)">18%</span></td>
+            <td>Qualify budget</td>
+          </tr>
+          <tr>
+            <td><strong>UPMC</strong></td>
+            <td>Clinical Workflow Intelligence</td>
+            <td><span class="stage-pill stage-disco">Discovery</span></td>
+            <td style="font-weight:700">$1.1M</td>
+            <td>Q3 FY26</td>
+            <td><span style="color:var(--accent2)">44%</span></td>
+            <td>CFO meeting Jun 17</td>
+          </tr>
+          <tr>
+            <td><strong>UPMC</strong></td>
+            <td>Population Health Automation</td>
+            <td><span class="stage-pill stage-disco">Discovery</span></td>
+            <td style="font-weight:700">$1.2M</td>
+            <td>Q4 FY26</td>
+            <td><span style="color:var(--muted)">22%</span></td>
+            <td>Discovery Q&A</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g3">
+      <div class="card kpi">
+        <div class="card-title">Total Pipeline</div>
+        <div class="kpi-val">$14.2M</div>
+        <div class="kpi-label">7 active opportunities</div>
+        <div class="kpi-delta up">▲ 18% QoQ growth</div>
+      </div>
+      <div class="card kpi">
+        <div class="card-title">Weighted Pipeline</div>
+        <div class="kpi-val">$7.8M</div>
+        <div class="kpi-label">MEDDPICC adjusted</div>
+        <div class="kpi-delta warn">⚠ 2.3x coverage ratio</div>
+      </div>
+      <div class="card kpi">
+        <div class="card-title">Commit Forecast</div>
+        <div class="kpi-val">$5.7M</div>
+        <div class="kpi-label">Nego + Close stage</div>
+        <div class="kpi-delta up">▲ Q2 close likely $3.2M</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: AI AGENTS ══ -->
+  <div class="page" id="page-ai-agents">
+    <div style="margin-bottom:24px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+        <div style="background:linear-gradient(135deg,var(--accent),var(--purple));width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px">🤖</div>
+        <h1 style="font-size:22px;font-weight:700">AI Agents — Sales Automation Suite</h1>
+      </div>
+      <p style="color:var(--muted);font-size:13px;max-width:700px;line-height:1.6">Chintan's personal AI agent stack — purpose-built on Pega GenAI + LLM orchestration to automate the repetitive, surface the critical, and let a CE operate at C-suite velocity. Click <strong style="color:var(--accent2)">Run Agent</strong> on any card to see a live demo.</p>
+    </div>
+
+    <div class="agent-grid">
+
+      <!-- Agent 1: Exec Outreach -->
+      <div class="agent-card">
+        <div class="agent-head">
+          <div class="agent-icon" style="background:linear-gradient(135deg,rgba(31,111,235,.3),rgba(31,111,235,.1))">📧</div>
+          <div class="agent-head-text">
+            <div class="agent-name">Executive Outreach Agent</div>
+            <div class="agent-tagline">Crafts hyper-personalized C-suite outreach using executive's public signals, company news, and deal context</div>
+            <span class="agent-status status-live">Live</span>
+          </div>
+        </div>
+        <div class="agent-body">
+          <div class="agent-desc">Monitors LinkedIn, press releases, earnings calls, and HIMSS/HLTH conference content to build executive persona profiles. Generates outreach sequences tailored to each C-suite leader's stated priorities.</div>
+          <div class="agent-tasks">
+            <div class="agent-task"><span class="task-check">✓</span> Scrapes exec's recent LinkedIn posts + interviews</div>
+            <div class="agent-task"><span class="task-check">✓</span> Matches Pega use cases to stated pain points</div>
+            <div class="agent-task"><span class="task-check">✓</span> Drafts 3-touch email sequence + subject lines</div>
+            <div class="agent-task"><span class="task-check">✓</span> Logs all outreach to Salesforce CRM automatically</div>
+          </div>
+          <button class="agent-run-btn" onclick="runAgentDemo(this,'outreach')">▶ Run Agent — Sharon Kaufman (BCBS NJ CIO)</button>
+          <div class="terminal" id="demo-outreach">
+            <div class="terminal-line t-muted">[AGENT] Initializing Executive Outreach Agent v2.4...</div>
+            <div class="terminal-line t-muted">[SCAN] Fetching Sharon Kaufman · LinkedIn · HIMSS 2026 session content...</div>
+            <div class="terminal-line t-accent">[SIGNAL] Found 3 exec signals: "AI in claims", "member experience modernization", "legacy system debt"</div>
+            <div class="terminal-line t-muted">[MATCH] Mapping to Pega GenAI use cases: Prior Auth AI, Member 360, Workflow Automation</div>
+            <div class="terminal-line t-yellow">[DRAFT] Generating outreach sequence...</div>
+            <div class="terminal-line" style="color:#e6edf3">[EMAIL 1] Subject: "What you said at HIMSS about AI in claims — we built exactly that"</div>
+            <div class="terminal-line" style="color:#e6edf3">[EMAIL 2] Subject: "3 NJ payers who cut prior auth cycle time 60% with Pega AI"</div>
+            <div class="terminal-line" style="color:#e6edf3">[EMAIL 3] Subject: "15 min — the claims intelligence demo your Q3 roadmap needs"</div>
+            <div class="terminal-line t-muted">[CRM] Logging sequence to Salesforce · BCBS NJ account record ✓</div>
+            <div class="terminal-line t-purple">[DONE] Sequence ready · Est. reply rate: 34% (3.2x industry avg)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent 2: Meeting Prep -->
+      <div class="agent-card">
+        <div class="agent-head">
+          <div class="agent-icon" style="background:linear-gradient(135deg,rgba(63,185,80,.3),rgba(63,185,80,.1))">📋</div>
+          <div class="agent-head-text">
+            <div class="agent-name">Meeting Prep Agent</div>
+            <div class="agent-tagline">Generates a full exec briefing brief 2 hours before any customer meeting</div>
+            <span class="agent-status status-live">Live</span>
+          </div>
+        </div>
+        <div class="agent-body">
+          <div class="agent-desc">Pulls CRM history, recent news, competitor moves, and account signals to produce a 1-page meeting brief — so you walk in knowing more than the customer expects.</div>
+          <div class="agent-tasks">
+            <div class="agent-task"><span class="task-check">✓</span> Pulls last 90 days of account activity from CRM</div>
+            <div class="agent-task"><span class="task-check">✓</span> Scans news for company signals + leadership changes</div>
+            <div class="agent-task"><span class="task-check">✓</span> Generates talking points + anticipated objections</div>
+            <div class="agent-task"><span class="task-check">✓</span> Sends brief to phone 2h before meeting auto</div>
+          </div>
+          <button class="agent-run-btn" onclick="runAgentDemo(this,'meetingprep')">▶ Run Agent — UPMC CFO Meeting Jun 17</button>
+          <div class="terminal" id="demo-meetingprep">
+            <div class="terminal-line t-muted">[AGENT] Meeting Prep Agent · UPMC / Dr. Leslie Davis CFO · Jun 17, 10:00 AM</div>
+            <div class="terminal-line t-muted">[CRM] Loading 18 months account history · 3 prior interactions · 0 active opps</div>
+            <div class="terminal-line t-accent">[NEWS] Dr. Davis quote (May 2026): "AI-native platforms, not patchwork integrations"</div>
+            <div class="terminal-line t-accent">[NEWS] UPMC Q1 earnings: margin pressure cited, cost reduction initiative launched</div>
+            <div class="terminal-line t-yellow">[TALKING PT] Lead with: $18M in operational savings BCBS NJ projected with Pega</div>
+            <div class="terminal-line t-yellow">[TALKING PT] Anchor to CFO priority: cost per claim reduction, not feature list</div>
+            <div class="terminal-line" style="color:#e6edf3">[OBJECTION] Likely: "We tried Pega before" → Response prepped: differentiation brief v3</div>
+            <div class="terminal-line" style="color:#e6edf3">[OBJECTION] Likely: "Budget frozen" → Response: cost-neutral displacement model</div>
+            <div class="terminal-line t-muted">[PUSH] Brief sent to Chintan's mobile · Calendar updated ✓</div>
+            <div class="terminal-line t-purple">[DONE] 1-page brief ready · Good luck Chintan 🎯</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent 3: Pipeline Intelligence -->
+      <div class="agent-card">
+        <div class="agent-head">
+          <div class="agent-icon" style="background:linear-gradient(135deg,rgba(210,153,34,.3),rgba(210,153,34,.1))">📊</div>
+          <div class="agent-head-text">
+            <div class="agent-name">Pipeline Intelligence Agent</div>
+            <div class="agent-tagline">Monitors pipeline health and flags deals at risk before the QBR</div>
+            <span class="agent-status status-live">Live</span>
+          </div>
+        </div>
+        <div class="agent-body">
+          <div class="agent-desc">Runs nightly MEDDPICC scoring across all opportunities, detects stalled deals, champion changes, and forecast gaps — surfaces the 3 actions that move the number every morning.</div>
+          <div class="agent-tasks">
+            <div class="agent-task"><span class="task-check">✓</span> Nightly MEDDPICC re-score on all active deals</div>
+            <div class="agent-task"><span class="task-check">✓</span> Detects deal stall (no activity >14 days)</div>
+            <div class="agent-task"><span class="task-check">✓</span> Flags champion/sponsor org changes via LinkedIn</div>
+            <div class="agent-task"><span class="task-check">✓</span> Generates daily 3-action "Move the Number" brief</div>
+          </div>
+          <button class="agent-run-btn" onclick="runAgentDemo(this,'pipeline')">▶ Run Agent — Morning Pipeline Brief</button>
+          <div class="terminal" id="demo-pipeline">
+            <div class="terminal-line t-muted">[AGENT] Pipeline Intelligence Agent · Jun 16, 2026 · 7:04 AM</div>
+            <div class="terminal-line t-muted">[SCAN] Re-scoring 7 opportunities · MEDDPICC framework...</div>
+            <div class="terminal-line t-accent">[HEALTH] BCBS NJ Member Journey: MEDDPICC 78% → NO CHANGE · On track Jul 31</div>
+            <div class="terminal-line t-yellow">[RISK ⚠] BCBS NJ Prior Auth: Champion MR flagged — Michael Roth posted new role ??</div>
+            <div class="terminal-line t-yellow">[RISK ⚠] Humana Medicare: 22 days no activity · Stall risk HIGH</div>
+            <div class="terminal-line t-accent">[OPP] UPMC CFO Davis → matched to Q2 cost-reduction budget unlock signal</div>
+            <div class="terminal-line" style="color:#e6edf3;margin-top:4px">[TOP 3 ACTIONS]</div>
+            <div class="terminal-line" style="color:#e6edf3">  1. Verify Michael Roth status at BCBS NJ — re-anchor to Sharon Kaufman</div>
+            <div class="terminal-line" style="color:#e6edf3">  2. Re-engage Humana — send Jun 19 on-site agenda to James Wu today</div>
+            <div class="terminal-line" style="color:#e6edf3">  3. UPMC — send CFO cost savings model before 10am meeting</div>
+            <div class="terminal-line t-purple">[DONE] Brief pushed to Slack #chintan-pipeline ✓</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent 4: Competitive Intel -->
+      <div class="agent-card">
+        <div class="agent-head">
+          <div class="agent-icon" style="background:linear-gradient(135deg,rgba(248,81,73,.3),rgba(248,81,73,.1))">🔍</div>
+          <div class="agent-head-text">
+            <div class="agent-name">Competitive Intel Agent</div>
+            <div class="agent-tagline">Real-time battlecard updates when competitors move in your accounts</div>
+            <span class="agent-status status-beta">Beta</span>
+          </div>
+        </div>
+        <div class="agent-body">
+          <div class="agent-desc">Monitors Gartner, Forrester, G2, press releases, and job postings to detect when Salesforce, ServiceNow, or Appian are active in your named accounts — and arms you with the counter before you lose the room.</div>
+          <div class="agent-tasks">
+            <div class="agent-task"><span class="task-check">✓</span> Monitors job postings for competitor platform signals</div>
+            <div class="agent-task"><span class="task-check">✓</span> Scans Gartner/Forrester for comparative positioning</div>
+            <div class="agent-task"><span class="task-check">✓</span> Auto-updates battlecards and sends to account folder</div>
+            <div class="agent-task"><span class="task-check">✓</span> Flags if competitor rep is connected to your contacts</div>
+          </div>
+          <button class="agent-run-btn" onclick="runAgentDemo(this,'competitive')">▶ Run Agent — Humana Competitive Scan</button>
+          <div class="terminal" id="demo-competitive">
+            <div class="terminal-line t-muted">[AGENT] Competitive Intel Agent · Humana · Jun 16, 2026</div>
+            <div class="terminal-line t-muted">[SCAN] Checking job postings · LinkedIn · Humana.com/careers...</div>
+            <div class="terminal-line t-yellow">[ALERT] Humana posted 4 "Salesforce CPQ" roles this month → active SFDC expansion</div>
+            <div class="terminal-line t-yellow">[ALERT] ServiceNow rep (3rd degree) connected to Randy Brooks (VP IT) on LinkedIn</div>
+            <div class="terminal-line t-muted">[SCAN] Checking Gartner Peer Insights reviews by Humana employees...</div>
+            <div class="terminal-line t-accent">[INSIGHT] Humana employees cite: "SFDC too siloed for cross-functional workflows"</div>
+            <div class="terminal-line t-accent">[INSIGHT] Recent G2 review (unverified Humana): "Need AI that actually decides, not just routes"</div>
+            <div class="terminal-line" style="color:#e6edf3">[BATTLECARD] Pega vs SFDC for Payer Ops → updated Jun 16 · sent to Humana folder ✓</div>
+            <div class="terminal-line" style="color:#e6edf3">[TALK TRACK] "Salesforce routes, Pega decides" — use for James Wu meeting Jun 19</div>
+            <div class="terminal-line t-purple">[DONE] Competitive brief ready · Humana win-back advantage identified 🎯</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent 5: QBR Builder -->
+      <div class="agent-card">
+        <div class="agent-head">
+          <div class="agent-icon" style="background:linear-gradient(135deg,rgba(188,140,255,.3),rgba(188,140,255,.1))">📑</div>
+          <div class="agent-head-text">
+            <div class="agent-name">QBR Deck Builder Agent</div>
+            <div class="agent-tagline">Assembles a complete QBR presentation from CRM data in under 5 minutes</div>
+            <span class="agent-status status-demo">Demo</span>
+          </div>
+        </div>
+        <div class="agent-body">
+          <div class="agent-desc">Pulls pipeline data, account health scores, closed won stories, and market intelligence to auto-generate a QBR deck — so you spend prep time on the narrative, not the data wrangling.</div>
+          <div class="agent-tasks">
+            <div class="agent-task"><span class="task-check">✓</span> Pulls all deal data from Salesforce CRM API</div>
+            <div class="agent-task"><span class="task-check">✓</span> Formats pipeline, quota attainment, and forecast</div>
+            <div class="agent-task"><span class="task-check">✓</span> Writes exec narrative slides from account signals</div>
+            <div class="agent-task"><span class="task-check">✓</span> Exports to PowerPoint + shares to Teams channel</div>
+          </div>
+          <button class="agent-run-btn" onclick="runAgentDemo(this,'qbr')">▶ Run Agent — Build Q2 QBR Deck</button>
+          <div class="terminal" id="demo-qbr">
+            <div class="terminal-line t-muted">[AGENT] QBR Builder Agent · Q2 FY26 · Chintan Jhaveri</div>
+            <div class="terminal-line t-muted">[CRM] Fetching pipeline data · 7 opportunities · 3 accounts...</div>
+            <div class="terminal-line t-accent">[DATA] Pipeline: $14.2M total · $5.7M commit · $4.7M closed won</div>
+            <div class="terminal-line t-accent">[DATA] Quota attainment: 67% · Rank: #3 of 18 NA reps</div>
+            <div class="terminal-line t-muted">[BUILD] Slide 1: Executive Summary — generating narrative...</div>
+            <div class="terminal-line t-muted">[BUILD] Slide 2: Pipeline waterfall chart — rendering...</div>
+            <div class="terminal-line t-muted">[BUILD] Slide 3: Account deep dives — BCBS NJ / Humana / UPMC</div>
+            <div class="terminal-line t-muted">[BUILD] Slide 4: Win-back strategy — Humana champion mapping</div>
+            <div class="terminal-line t-muted">[BUILD] Slide 5: H2 FY26 plan — path to 125% attainment</div>
+            <div class="terminal-line t-yellow">[EXPORT] Generating PowerPoint · 18 slides · Pega brand template...</div>
+            <div class="terminal-line" style="color:#e6edf3">[SHARE] Uploaded to Teams · #ne-healthcare-sales channel ✓</div>
+            <div class="terminal-line t-purple">[DONE] QBR deck ready in 4m 18s · Total hours saved: ~6 hrs 🚀</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent 6: Thought Leadership -->
+      <div class="agent-card">
+        <div class="agent-head">
+          <div class="agent-icon" style="background:linear-gradient(135deg,rgba(57,211,83,.3),rgba(57,211,83,.1))">✍️</div>
+          <div class="agent-head-text">
+            <div class="agent-name">Thought Leadership Agent</div>
+            <div class="agent-tagline">Keeps Chintan's LinkedIn and industry presence sharp with weekly AI-drafted content</div>
+            <span class="agent-status status-demo">Demo</span>
+          </div>
+        </div>
+        <div class="agent-body">
+          <div class="agent-desc">Monitors Healthcare IT news, Pega releases, and competitive moves to draft LinkedIn posts, speaking pitch ideas, and industry newsletter contributions — maintaining inbound CEO/CIO attention.</div>
+          <div class="agent-tasks">
+            <div class="agent-task"><span class="task-check">✓</span> Scans HIMSS, Modern Healthcare, Fierce Health weekly</div>
+            <div class="agent-task"><span class="task-check">✓</span> Drafts 2 LinkedIn posts/week in Chintan's voice</div>
+            <div class="agent-task"><span class="task-check">✓</span> Generates speaking pitch angles for HLTH, HIMSS</div>
+            <div class="agent-task"><span class="task-check">✓</span> Tracks post engagement + flags who viewed from accounts</div>
+          </div>
+          <button class="agent-run-btn" onclick="runAgentDemo(this,'thought')">▶ Run Agent — Draft This Week's Post</button>
+          <div class="terminal" id="demo-thought">
+            <div class="terminal-line t-muted">[AGENT] Thought Leadership Agent · Week of Jun 16, 2026</div>
+            <div class="terminal-line t-muted">[SCAN] Fetching top Healthcare AI headlines this week...</div>
+            <div class="terminal-line t-accent">[TREND] Prior authorization AI mandates gaining traction — 6 states proposed legislation</div>
+            <div class="terminal-line t-accent">[TREND] CMS proposed rule: AI-assisted coverage determinations by 2028</div>
+            <div class="terminal-line t-yellow">[DRAFT] Generating LinkedIn post in Chintan's voice...</div>
+            <div class="terminal-line" style="color:#e6edf3;margin-top:4px">────────────────────────────────</div>
+            <div class="terminal-line" style="color:#e6edf3">Prior auth is broken. 250M reviews/year. $10B in wasted admin.</div>
+            <div class="terminal-line" style="color:#e6edf3">CMS sees it. 6 states see it. Payers who automate now won't just</div>
+            <div class="terminal-line" style="color:#e6edf3">comply — they'll lead. The question isn't IF. It's who gets there first.</div>
+            <div class="terminal-line" style="color:#e6edf3">────────────────────────────────</div>
+            <div class="terminal-line t-muted">[SPEAKING] HLTH 2026 pitch angle: "From Rule Engine to AI Engine: Payer Transformation"</div>
+            <div class="terminal-line t-muted">[TRACK] Will alert if Sharon Kaufman, James Wu, or Leslie Davis engage with post</div>
+            <div class="terminal-line t-purple">[DONE] Post drafted · Est. reach: 4,200 impressions · Schedule for Tue 8am ✓</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ PAGE: INTEL ══ -->
+  <div class="page" id="page-intel">
+    <div style="margin-bottom:20px">
+      <h1 style="font-size:22px;font-weight:700">Market Intelligence</h1>
+      <p style="color:var(--muted);font-size:13px;margin-top:4px">Account signals · Competitor moves · Industry news · Updated daily by AI Agents</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title">Account Signals — This Week</div>
+        <div>
+          <div class="intel-item"><span class="intel-tag tag-risk">RISK</span><div class="intel-text">Michael Roth (BCBS NJ VP Digital) updated LinkedIn title — may signal internal move. Re-anchor deal to CIO Sharon Kaufman immediately.<span>BCBS NJ · Spotted Jun 14</span></div></div>
+          <div class="intel-item"><span class="intel-tag tag-opp">OPP</span><div class="intel-text">Humana SVP Operations James Wu (new) previously ran Pega deployment at Anthem. Natural champion — warm intro possible via Anthem reference customer.<span>Humana · Spotted Jun 12</span></div></div>
+          <div class="intel-item"><span class="intel-tag tag-opp">OPP</span><div class="intel-text">UPMC CFO Dr. Leslie Davis quoted in Modern Healthcare on AI-native platforms. Explicit pain point match with Pega GenAI positioning.<span>UPMC · Modern Healthcare · Jun 10</span></div></div>
+          <div class="intel-item"><span class="intel-tag tag-risk">RISK</span><div class="intel-text">Humana posted 4 Salesforce CPQ roles — active SFDC expansion underway. Competitive displacement window tightening for win-back.<span>Humana · LinkedIn Jobs · Jun 13</span></div></div>
+          <div class="intel-item"><span class="intel-tag tag-intel">INTEL</span><div class="intel-text">BCBS NJ Q1 earnings: $220M operational cost reduction initiative launched. Direct budget alignment for Pega workflow automation pitch.<span>BCBS NJ · Earnings Call · Jun 8</span></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Industry & Competitor News</div>
+        <div>
+          <div class="intel-item"><span class="intel-tag tag-event">EVENT</span><div class="intel-text">HIMSS 2026 recap — AI in Claims session had 890 attendees. Chintan's speaking slot drove 12 C-suite connections. 3 converted to pipeline opportunities.<span>HIMSS · Jun 10</span></div></div>
+          <div class="intel-item"><span class="intel-tag tag-intel">INTEL</span><div class="intel-text">Gartner: Pega rated #1 in Intelligent Business Process Platforms for 7th consecutive year. New Forrester Wave positions Pega GenAI ahead of Salesforce in decisioning.<span>Gartner / Forrester · Jun 2026</span></div></div>
+          <div class="intel-item"><span class="intel-tag tag-risk">RISK</span><div class="intel-text">ServiceNow launched "Health Cloud AI" — direct competitor to Pega for payer workflow automation. Targeting NJ payer market this Q. Update battlecards.<span>ServiceNow · Press Release · Jun 9</span></div></div>
+          <div class="intel-item"><span class="intel-tag tag-opp">OPP</span><div class="intel-text">CMS proposed rule: payers must implement AI-assisted prior auth by 2028. Creates urgency and budget unlock for every health plan in portfolio.<span>CMS.gov · Jun 6</span></div></div>
+          <div class="intel-item"><span class="intel-tag tag-intel">INTEL</span><div class="intel-text">HLTH 2026 speaking submissions open. Chintan shortlisted for "AI Decisioning in Value-Based Care" panel. Confirm by Jun 30.<span>HLTH Conference · Jun 11</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: ACTIVITIES ══ -->
+  <div class="page" id="page-activities">
+    <div style="margin-bottom:20px">
+      <h1 style="font-size:22px;font-weight:700">Activities & Tasks</h1>
+      <p style="color:var(--muted);font-size:13px;margin-top:4px">Open tasks · Upcoming meetings · Overdue items</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title" style="color:var(--red)">Overdue</div>
+        <div class="activity-list">
+          <div class="activity-item"><div class="act-icon" style="background:rgba(248,81,73,.15)">⚠️</div><div class="act-body"><div class="act-title">Send legal redlines — BCBS NJ Member Journey MSA</div><div class="act-meta">Legal team waiting · Deal at risk of delay past Jul 31</div></div><div class="act-time" style="color:var(--red)">3 days late</div></div>
+          <div class="activity-item"><div class="act-icon" style="background:rgba(248,81,73,.15)">⚠️</div><div class="act-body"><div class="act-title">MEDDPICC update — Humana Medicare Advantage opp</div><div class="act-meta">QBR submission requires updated scorecard</div></div><div class="act-time" style="color:var(--red)">1 day late</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--yellow)">Due This Week</div>
+        <div class="activity-list">
+          <div class="activity-item"><div class="act-icon" style="background:rgba(210,153,34,.15)">📅</div><div class="act-body"><div class="act-title">CFO intro — Dr. Leslie Davis · UPMC</div><div class="act-meta">Prepare cost savings model · 10am Tue Jun 17</div></div><div class="act-time" style="color:var(--yellow)">Tomorrow</div></div>
+          <div class="activity-item"><div class="act-icon" style="background:rgba(210,153,34,.15)">📝</div><div class="act-body"><div class="act-title">QBR deck submission to VP Sales</div><div class="act-meta">Use AI QBR Builder Agent · Due EOD Wed</div></div><div class="act-time" style="color:var(--yellow)">Wed</div></div>
+          <div class="activity-item"><div class="act-icon" style="background:rgba(210,153,34,.15)">✈️</div><div class="act-body"><div class="act-title">Humana on-site · James Wu SVP Ops · Louisville KY</div><div class="act-meta">Win-back positioning + displacement deck ready</div></div><div class="act-time" style="color:var(--yellow)">Thu</div></div>
+          <div class="activity-item"><div class="act-icon" style="background:rgba(31,111,235,.15)">🏛️</div><div class="act-body"><div class="act-title">EBC at Pega Cambridge HQ — BCBS NJ CIO + VP Digital</div><div class="act-meta">Agenda: GenAI + Claims + Prior Auth demos</div></div><div class="act-time">Fri</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+
+  const titles = {
+    dashboard:'Dashboard', accounts:'Account Portfolio', pipeline:'Pipeline',
+    'ai-agents':'AI Agents', intel:'Market Intelligence', activities:'Activities'
+  };
+  const crumbs = {
+    dashboard:'Home / Overview', accounts:'Home / Accounts', pipeline:'Home / Pipeline',
+    'ai-agents':'Home / AI Agents', intel:'Home / Intelligence', activities:'Home / Activities'
+  };
+  document.getElementById('topbar-title').textContent = titles[id]||id;
+  document.getElementById('topbar-crumb').textContent = crumbs[id]||'';
+}
+
+function runAgentDemo(btn, id) {
+  const terminal = document.getElementById('demo-'+id);
+  if(terminal.classList.contains('active')) {
+    terminal.classList.remove('active');
+    btn.textContent = btn.textContent.replace('■ Stop','▶ Run Agent');
+    return;
+  }
+  terminal.classList.add('active');
+  const origText = btn.textContent;
+  btn.textContent = origText.replace('▶ Run Agent','■ Stop');
+
+  const lines = terminal.querySelectorAll('.terminal-line');
+  lines.forEach((l,i) => {
+    l.style.animation = 'none';
+    l.style.opacity = '0';
+  });
+
+  lines.forEach((line, i) => {
+    setTimeout(() => {
+      line.style.animation = '';
+      line.style.animationDelay = '0s';
+      line.style.opacity = '1';
+    }, i * 280);
+  });
+}
+</script>
+</body>
+</html>
